@@ -1,0 +1,121 @@
+{
+ "stage": "stage0_before_delete",
+ "roots": [
+  "/work/data/fieldjay_small_one"
+ ],
+ "hits": [
+  {
+   "canary": "DEL",
+   "kind": "text",
+   "encoding": "utf8",
+   "file": "fieldjay_small_one/home/.fieldjay/coding.db",
+   "count": 2,
+   "first_offsets": [
+    5226,
+    70762
+   ],
+   "in_sqlite_free_pages": 0
+  },
+  {
+   "canary": "KEEP",
+   "kind": "text",
+   "encoding": "utf8",
+   "file": "fieldjay_small_one/home/.fieldjay/coding.db",
+   "count": 2,
+   "first_offsets": [
+    4929,
+    70465
+   ],
+   "in_sqlite_free_pages": 0
+  }
+ ],
+ "files": [
+  {
+   "file": "fieldjay_small_one/home/.fieldjay/coding.db",
+   "size": 77824
+  },
+  {
+   "file": "fieldjay_small_one/home/.fieldjay/coding.db-shm",
+   "size": 32768
+  },
+  {
+   "file": "fieldjay_small_one/home/.fieldjay/coding.db-wal",
+   "size": 0
+  }
+ ],
+ "sqlite": [
+  {
+   "file": "fieldjay_small_one/home/.fieldjay/coding.db",
+   "tables": {
+    "source_event": 22,
+    "sqlite_sequence": 1,
+    "intention_spec": 0,
+    "intention_words_given": 0,
+    "intention": 0,
+    "intention_outcome": 0,
+    "intention_ref": 0,
+    "intention_word": 0
+   },
+   "rows_with_hits": [
+    {
+     "table": "source_event",
+     "column": "body",
+     "canary": "DEL",
+     "kind": "text",
+     "rows": 1
+    },
+    {
+     "table": "source_event",
+     "column": "body",
+     "canary": "KEEP",
+     "kind": "text",
+     "rows": 1
+    }
+   ],
+   "errors": [
+    "OperationalError('no such column: rowid')"
+   ],
+   "page_count": 19,
+   "freelist_count": 0,
+   "journal_mode": "wal",
+   "freelist_pages_listed": 0
+  }
+ ],
+ "errors": [],
+ "pattern_names": [
+  "DEL/text/b64_align0",
+  "DEL/text/b64_align1",
+  "DEL/text/b64_align2",
+  "DEL/text/utf16be",
+  "DEL/text/utf16le",
+  "DEL/text/utf8",
+  "KEEP/text/b64_align0",
+  "KEEP/text/b64_align1",
+  "KEEP/text/b64_align2",
+  "KEEP/text/utf16be",
+  "KEEP/text/utf16le",
+  "KEEP/text/utf8",
+  "NONE/text/b64_align0",
+  "NONE/text/b64_align1",
+  "NONE/text/b64_align2",
+  "NONE/text/utf16be",
+  "NONE/text/utf16le",
+  "NONE/text/utf8"
+ ],
+ "totals": {
+  "DEL": {
+   "text": 2,
+   "vector": 0
+  },
+  "KEEP": {
+   "text": 2,
+   "vector": 0
+  },
+  "NONE": {
+   "text": 0,
+   "vector": 0
+  }
+ },
+ "files_scanned": 3,
+ "bytes_scanned": 110592
+}

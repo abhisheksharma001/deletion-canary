@@ -11,11 +11,13 @@ import sys
 ROOT = sys.argv[1]
 UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 VERSIONS = {"qdrant": "Qdrant server v1.20.3 (official image) + qdrant-client 1.20.0", "mem0": "mem0ai 2.2.1 (+ Qdrant local mode via qdrant-client 1.20.0)",
-            "lancedb": "lancedb 0.42.1"}
+            "lancedb": "lancedb 0.42.1",
+            "fieldjay": "fieldjay-coding built from memory-kingdom commit ed75828237b7acc0a612586099498d4d3398730d (SQLite bundled; WAL mode)"}
 API_KEYS = ["DEL_in_scroll", "retrieve_DEL_id", "search_by_DEL_vector_returns_DEL", "KEEP_in_scroll", "NONE_in_scroll",
             "get_DEL_returns_record", "get_all_u_del_has_DEL", "search_DEL_text_returns_DEL", "search_KEEP_text_returns_KEEP",
             "search_NONE_returns_NONE", "history_rows_for_DEL_memory", "messages_via_internal_reader_u_del_has_DEL",
-            "DEL_in_latest", "KEEP_in_latest", "NONE_in_latest", "versions_retained", "versions_where_DEL_is_readable", "stats"]
+            "DEL_in_latest", "KEEP_in_latest", "NONE_in_latest", "versions_retained", "versions_where_DEL_is_readable", "stats",
+            "growth_prompt_events", "sqlite_DEL_row_present", "sqlite_KEEP_row_present", "sqlite_NONE_row_present"]
 
 
 def where(scan, canary):
@@ -67,8 +69,10 @@ def main():
                     run["invalid_reasons"].append(f"{st}: KEEP text not found (scanner or tool problem)")
             if st.startswith("stage0") and row["DEL_text"] < 1:
                 run["invalid_reasons"].append(f"{st}: DEL text not found before delete (control failed)")
-            if st.startswith("stage0") and row["KEEP_vector"] < 1:
+            if st.startswith("stage0") and row["KEEP_vector"] < 1 and tool != "fieldjay":
                 run["notes"].append("KEEP vector not found at stage 0: vector results for this run are NOT meaningful")
+            if st.startswith("stage0") and tool == "fieldjay":
+                run["notes"].append("no vectors in this tool: text scan only (vec=0 means not applicable)")
         # tool's own answers after restart
         api = {}
         for ap in sorted(glob.glob(os.path.join(d, "verify_*.json"))):
@@ -77,14 +81,16 @@ def main():
         run["api_checks"] = api
         for tag, a in api.items():
             if tag.startswith("after_restart"):
-                for k in ("DEL_in_scroll", "retrieve_DEL_id", "get_DEL_returns_record", "get_all_u_del_has_DEL", "search_DEL_text_returns_DEL", "DEL_in_latest"):
+                for k in ("DEL_in_scroll", "retrieve_DEL_id", "get_DEL_returns_record", "get_all_u_del_has_DEL", "search_DEL_text_returns_DEL", "DEL_in_latest", "sqlite_DEL_row_present"):
                     if a.get(k) in (True, 1):
                         run["invalid_reasons"].append(f"tool still returns DEL after restart ({k})")
-        for f in ("delete.json", "purge.json", "purge_s3.json", "reset.json", "setup.json"):
+        for f in ("delete.json", "delete_rerun.json", "reader.json", "purge.json", "purge_s3.json", "reset.json", "setup.json"):
             p = os.path.join(d, f)
             if os.path.exists(p):
                 j = json.load(open(p))
                 run.setdefault("calls", {})[f[:-5]] = j.get("call") or j.get("attempts") or j.get("accepted")
+                if "exit_code" in j:  # Fieldjay: the program's own exit code and what it printed
+                    run.setdefault("tool_output", {})[f[:-5]] = {"exit_code": j["exit_code"], "printed": j.get("receipt_lines")}
                 if f == "purge.json" and "info" in j:
                     run["purge_info"] = {"accepted": j.get("accepted"), "attempts": j.get("attempts"), "segments_after": j["info"].get("segments_count"),
                                          "points_after": j["info"].get("points_count"), "waited_s": j.get("waited_s")}

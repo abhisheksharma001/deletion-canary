@@ -1,0 +1,11 @@
+{
+ "phase": "hold_reader",
+ "size": "small",
+ "variant": "one_reader",
+ "n_ordinary": 20,
+ "reader_prompt_rows_at_open": 22,
+ "reader_sees_DEL_at_open": true,
+ "call": "sqlite3 read transaction (BEGIN; SELECT) held open on coding.db by the driver, from before the delete until after the stage-1 scan",
+ "reader_held_seconds": 2.4,
+ "reader_sees_DEL_at_close": true
+}

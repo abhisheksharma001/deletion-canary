@@ -1,5 +1,329 @@
 [
  {
+  "run": "fieldjay_large_one",
+  "tool": "fieldjay",
+  "version": "fieldjay-coding built from memory-kingdom commit ed75828237b7acc0a612586099498d4d3398730d (SQLite bundled; WAL mode)",
+  "stages": {
+   "stage0_before_delete": {
+    "DEL_text": 1,
+    "DEL_vector": 0,
+    "KEEP_text": 1,
+    "KEEP_vector": 0,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 3,
+    "bytes": 1695744,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "fieldjay_large_one/home/.fieldjay/coding.db",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [
+     "source_event.body (text): 1 row(s) in fieldjay_large_one/home/.fieldjay/coding.db"
+    ],
+    "sqlite_free_pages": {
+     "fieldjay_large_one/home/.fieldjay/coding.db": [
+      0,
+      406
+     ]
+    },
+    "scan_errors": []
+   },
+   "stage1_after_delete": {
+    "DEL_text": 0,
+    "DEL_vector": 0,
+    "KEEP_text": 1,
+    "KEEP_vector": 0,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 1,
+    "bytes": 1650688,
+    "DEL_where": [],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {
+     "fieldjay_large_one/home/.fieldjay/coding.db": [
+      0,
+      403
+     ]
+    },
+    "scan_errors": []
+   }
+  },
+  "invalid_reasons": [],
+  "notes": [
+   "no vectors in this tool: text scan only (vec=0 means not applicable)"
+  ],
+  "api_checks": {
+   "after_restart": {
+    "growth_prompt_events": 5001,
+    "sqlite_DEL_row_present": false,
+    "sqlite_KEEP_row_present": true,
+    "sqlite_NONE_row_present": false
+   },
+   "before_delete": {
+    "growth_prompt_events": 5002,
+    "sqlite_DEL_row_present": true,
+    "sqlite_KEEP_row_present": true,
+    "sqlite_NONE_row_present": false
+   }
+  },
+  "calls": {
+   "delete": "fieldjay-coding delete cc-prompt-canary-del (run on a pseudo-terminal, id typed again at the prompt)",
+   "setup": null
+  },
+  "tool_output": {
+   "delete": {
+    "exit_code": 0,
+    "printed": [
+     "This deletes 1 recorded prompt(s) and 0 recorded tool result(s) of this coding agent, as counted now; the receipt counts what was deleted. Reminders are kept; a reminder one of them fired loses that fire, and an open one waits for its cue words again.",
+     "To delete, type cc-prompt-canary-del again: cc-prompt-canary-del",
+     "Deleted 1 recorded prompt(s) and 0 recorded tool result(s).",
+     "The file was compacted and its write-ahead log emptied: deleted text is no longer in coding.db, coding.db-wal or coding.db-shm."
+    ]
+   }
+  },
+  "valid": true
+ },
+ {
+  "run": "fieldjay_small_one",
+  "tool": "fieldjay",
+  "version": "fieldjay-coding built from memory-kingdom commit ed75828237b7acc0a612586099498d4d3398730d (SQLite bundled; WAL mode)",
+  "stages": {
+   "stage0_before_delete": {
+    "DEL_text": 2,
+    "DEL_vector": 0,
+    "KEEP_text": 2,
+    "KEEP_vector": 0,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 3,
+    "bytes": 110592,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "fieldjay_small_one/home/.fieldjay/coding.db",
+      "files": 1,
+      "count": 2
+     }
+    ],
+    "DEL_sqlite_rows": [
+     "source_event.body (text): 1 row(s) in fieldjay_small_one/home/.fieldjay/coding.db"
+    ],
+    "sqlite_free_pages": {
+     "fieldjay_small_one/home/.fieldjay/coding.db": [
+      0,
+      19
+     ]
+    },
+    "scan_errors": []
+   },
+   "stage1_after_delete": {
+    "DEL_text": 0,
+    "DEL_vector": 0,
+    "KEEP_text": 1,
+    "KEEP_vector": 0,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 1,
+    "bytes": 77824,
+    "DEL_where": [],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {
+     "fieldjay_small_one/home/.fieldjay/coding.db": [
+      0,
+      19
+     ]
+    },
+    "scan_errors": []
+   }
+  },
+  "invalid_reasons": [],
+  "notes": [
+   "no vectors in this tool: text scan only (vec=0 means not applicable)"
+  ],
+  "api_checks": {
+   "after_restart": {
+    "growth_prompt_events": 21,
+    "sqlite_DEL_row_present": false,
+    "sqlite_KEEP_row_present": true,
+    "sqlite_NONE_row_present": false
+   },
+   "before_delete": {
+    "growth_prompt_events": 22,
+    "sqlite_DEL_row_present": true,
+    "sqlite_KEEP_row_present": true,
+    "sqlite_NONE_row_present": false
+   }
+  },
+  "calls": {
+   "delete": "fieldjay-coding delete cc-prompt-canary-del (run on a pseudo-terminal, id typed again at the prompt)",
+   "setup": null
+  },
+  "tool_output": {
+   "delete": {
+    "exit_code": 0,
+    "printed": [
+     "This deletes 1 recorded prompt(s) and 0 recorded tool result(s) of this coding agent, as counted now; the receipt counts what was deleted. Reminders are kept; a reminder one of them fired loses that fire, and an open one waits for its cue words again.",
+     "To delete, type cc-prompt-canary-del again: cc-prompt-canary-del",
+     "Deleted 1 recorded prompt(s) and 0 recorded tool result(s).",
+     "The file was compacted and its write-ahead log emptied: deleted text is no longer in coding.db, coding.db-wal or coding.db-shm."
+    ]
+   }
+  },
+  "valid": true
+ },
+ {
+  "run": "fieldjay_small_one_reader",
+  "tool": "fieldjay",
+  "version": "fieldjay-coding built from memory-kingdom commit ed75828237b7acc0a612586099498d4d3398730d (SQLite bundled; WAL mode)",
+  "stages": {
+   "stage0_before_delete": {
+    "DEL_text": 2,
+    "DEL_vector": 0,
+    "KEEP_text": 2,
+    "KEEP_vector": 0,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 3,
+    "bytes": 110592,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "fieldjay_small_one_reader/home/.fieldjay/coding.db",
+      "files": 1,
+      "count": 2
+     }
+    ],
+    "DEL_sqlite_rows": [
+     "source_event.body (text): 1 row(s) in fieldjay_small_one_reader/home/.fieldjay/coding.db"
+    ],
+    "sqlite_free_pages": {
+     "fieldjay_small_one_reader/home/.fieldjay/coding.db": [
+      0,
+      19
+     ]
+    },
+    "scan_errors": []
+   },
+   "stage1_after_delete": {
+    "DEL_text": 2,
+    "DEL_vector": 0,
+    "KEEP_text": 4,
+    "KEEP_vector": 0,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 3,
+    "bytes": 209504,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "fieldjay_small_one_reader/home/.fieldjay/coding.db",
+      "files": 1,
+      "count": 2
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {
+     "fieldjay_small_one_reader/home/.fieldjay/coding.db": [
+      0,
+      19
+     ]
+    },
+    "scan_errors": []
+   },
+   "stage2_after_reader_closed": {
+    "DEL_text": 0,
+    "DEL_vector": 0,
+    "KEEP_text": 1,
+    "KEEP_vector": 0,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 1,
+    "bytes": 77824,
+    "DEL_where": [],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {
+     "fieldjay_small_one_reader/home/.fieldjay/coding.db": [
+      0,
+      19
+     ]
+    },
+    "scan_errors": []
+   },
+   "stage3_after_rerun": {
+    "DEL_text": 0,
+    "DEL_vector": 0,
+    "KEEP_text": 2,
+    "KEEP_vector": 0,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 1,
+    "bytes": 77824,
+    "DEL_where": [],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {
+     "fieldjay_small_one_reader/home/.fieldjay/coding.db": [
+      0,
+      19
+     ]
+    },
+    "scan_errors": []
+   }
+  },
+  "invalid_reasons": [],
+  "notes": [
+   "no vectors in this tool: text scan only (vec=0 means not applicable)"
+  ],
+  "api_checks": {
+   "after_rerun": {
+    "growth_prompt_events": 21,
+    "sqlite_DEL_row_present": false,
+    "sqlite_KEEP_row_present": true,
+    "sqlite_NONE_row_present": false
+   },
+   "after_restart": {
+    "growth_prompt_events": 21,
+    "sqlite_DEL_row_present": false,
+    "sqlite_KEEP_row_present": true,
+    "sqlite_NONE_row_present": false
+   },
+   "before_delete": {
+    "growth_prompt_events": 22,
+    "sqlite_DEL_row_present": true,
+    "sqlite_KEEP_row_present": true,
+    "sqlite_NONE_row_present": false
+   }
+  },
+  "calls": {
+   "delete": "fieldjay-coding delete cc-prompt-canary-del (run on a pseudo-terminal, id typed again at the prompt)",
+   "delete_rerun": "fieldjay-coding delete cc-prompt-canary-del (run on a pseudo-terminal, id typed again at the prompt)",
+   "reader": "sqlite3 read transaction (BEGIN; SELECT) held open on coding.db by the driver, from before the delete until after the stage-1 scan",
+   "setup": null
+  },
+  "tool_output": {
+   "delete": {
+    "exit_code": 1,
+    "printed": [
+     "This deletes 1 recorded prompt(s) and 0 recorded tool result(s) of this coding agent, as counted now; the receipt counts what was deleted. Reminders are kept; a reminder one of them fired loses that fire, and an open one waits for its cue words again.",
+     "To delete, type cc-prompt-canary-del again: cc-prompt-canary-del",
+     "Deleted 1 recorded prompt(s) and 0 recorded tool result(s).",
+     "Another program has the file open (a running Claude Code session), so the file was not compacted or its write-ahead log not emptied: deleted text may still be in coding.db and coding.db-wal. Close the sessions and run the same command again."
+    ]
+   },
+   "delete_rerun": {
+    "exit_code": 0,
+    "printed": [
+     "No recorded event cc-prompt-canary-del in this audience. Nothing was deleted.",
+     "The file was compacted and its write-ahead log emptied: deleted text is no longer in coding.db, coding.db-wal or coding.db-shm."
+    ]
+   }
+  },
+  "valid": true
+ },
+ {
   "run": "lancedb_large_bulk",
   "tool": "lancedb",
   "version": "lancedb 0.42.1",

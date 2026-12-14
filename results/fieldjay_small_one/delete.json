@@ -1,0 +1,18 @@
+{
+ "phase": "delete",
+ "size": "small",
+ "variant": "one",
+ "n_ordinary": 20,
+ "call": "fieldjay-coding delete cc-prompt-canary-del (run on a pseudo-terminal, id typed again at the prompt)",
+ "seconds": 0.0,
+ "exit_code": 0,
+ "typed_id_at_prompt": true,
+ "receipt_lines": [
+  "This deletes 1 recorded prompt(s) and 0 recorded tool result(s) of this coding agent, as counted now; the receipt counts what was deleted. Reminders are kept; a reminder one of them fired loses that fire, and an open one waits for its cue words again.",
+  "To delete, type cc-prompt-canary-del again: cc-prompt-canary-del",
+  "Deleted 1 recorded prompt(s) and 0 recorded tool result(s).",
+  "The file was compacted and its write-ahead log emptied: deleted text is no longer in coding.db, coding.db-wal or coding.db-shm."
+ ],
+ "not_reached_paragraph_printed": true,
+ "tag": ""
+}

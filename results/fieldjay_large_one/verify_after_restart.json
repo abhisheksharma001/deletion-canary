@@ -1,0 +1,15 @@
+{
+ "phase": "verify",
+ "size": "large",
+ "variant": "one",
+ "n_ordinary": 5000,
+ "tag": "after_restart",
+ "growth_exit_code": 0,
+ "growth_text": "coding.db: 1650688 bytes\ncoding.db-wal: 0 bytes\nevents of this coding agent: 5001, 256010 body bytes\n- coding.prompt: 5001 event(s), 256010 body bytes\noldest event stored: 2026-12-14T18:22:03Z\nnewest event stored: 2026-12-14T18:23:15Z\nnewest tool result stored: none\nbodies the recorder withheld: 0",
+ "growth_prompt_events": 5001,
+ "sqlite_prompt_rows": 5001,
+ "sqlite_DEL_row_present": false,
+ "sqlite_KEEP_row_present": true,
+ "sqlite_NONE_row_present": false,
+ "sqlite_DEL_event_id_present": false
+}

@@ -1,0 +1,16 @@
+{
+ "phase": "delete",
+ "size": "small",
+ "variant": "one_reader",
+ "n_ordinary": 20,
+ "call": "fieldjay-coding delete cc-prompt-canary-del (run on a pseudo-terminal, id typed again at the prompt)",
+ "seconds": 0.0,
+ "exit_code": 0,
+ "typed_id_at_prompt": false,
+ "receipt_lines": [
+  "No recorded event cc-prompt-canary-del in this audience. Nothing was deleted.",
+  "The file was compacted and its write-ahead log emptied: deleted text is no longer in coding.db, coding.db-wal or coding.db-shm."
+ ],
+ "not_reached_paragraph_printed": true,
+ "tag": "rerun"
+}

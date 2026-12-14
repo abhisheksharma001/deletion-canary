@@ -1,0 +1,21 @@
+{
+ "phase": "setup",
+ "size": "large",
+ "variant": "one",
+ "n_ordinary": 5000,
+ "setup_seconds": 72.4,
+ "state": {
+  "del_event_id": "cc-prompt-canary-del",
+  "keep_event_id": "cc-prompt-canary-keep"
+ },
+ "growth_exit_code": 0,
+ "growth_text": "coding.db: 1662976 bytes\ncoding.db-wal: 0 bytes\nevents of this coding agent: 5002, 256071 body bytes\n- coding.prompt: 5002 event(s), 256071 body bytes\noldest event stored: 2026-12-14T18:22:03Z\nnewest event stored: 2026-12-14T18:23:15Z\nnewest tool result stored: none\nbodies the recorder withheld: 0",
+ "growth_prompt_events": 5002,
+ "sqlite_prompt_rows": 5002,
+ "sqlite_DEL_row_present": true,
+ "sqlite_KEEP_row_present": true,
+ "sqlite_NONE_row_present": false,
+ "sqlite_DEL_event_id_present": true,
+ "DEL_stored_kind": "coding.prompt",
+ "DEL_body_equals_prompt": true
+}
