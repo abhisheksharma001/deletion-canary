@@ -1,0 +1,26 @@
+name: My results differ
+description: Your run gave different numbers from the README
+title: "results differ: "
+labels: ["results-differ"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool and run name
+      placeholder: e.g. qdrant_small_one
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS, CPU and Docker version
+      placeholder: e.g. Ubuntu 24.04, x86-64, Docker 29.4
+    validations:
+      required: true
+  - type: textarea
+    id: diff
+    attributes:
+      label: What you got vs the README
+      description: Paste the check_claims.py output and the differing counts. Attach your results/ folder as a zip if you can.
+    validations:
+      required: true

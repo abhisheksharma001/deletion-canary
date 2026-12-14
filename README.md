@@ -89,9 +89,11 @@ You need only Docker. No packages are installed on your machine, but the run bui
 
 - Mem0 issues #8076 and #7452 report the history and message retention and have independent reproductions. #6512 is a feature request for a `disable_history` option.
 
-## Found something different?
+## Found something different? Want another tool tested?
 
-Open an issue with your tool version, settings and the `results/` folder from your run. Results that disagree with this table are the most useful ones.
+Open a "My results differ" issue with your tool version, settings and the `results/` folder from your run. Results that disagree with this table are the most useful ones.
+
+Next tools are picked by 👍 on the open [`add-tool` issues](https://github.com/abhisheksharma001/deletion-canary/issues?q=is%3Aissue+is%3Aopen+label%3Aadd-tool). To add one yourself, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Who made this
 

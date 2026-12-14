@@ -1,0 +1,25 @@
+name: Test another tool
+description: Ask for (or offer to add) a tool this test does not cover yet
+title: "add-tool: "
+labels: ["add-tool"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool and version
+      placeholder: e.g. chromadb 1.x, self-hosted
+    validations:
+      required: true
+  - type: textarea
+    id: delete
+    attributes:
+      label: Delete and clean-up calls
+      description: The documented delete call, and any documented purge/compaction step. Links to docs help.
+  - type: dropdown
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - I'd like someone else to add it
+        - I can test a draft
+        - I can open a PR (see CONTRIBUTING.md)
