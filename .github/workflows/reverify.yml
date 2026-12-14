@@ -1,0 +1,70 @@
+# Re-runs the whole Docker test on a GitHub-hosted Linux runner and fails if the claims in README.md no longer hold.
+# Takes 40+ minutes, so it runs monthly and on demand (Actions tab -> "Re-verify" -> Run workflow), never on push.
+# Uses no secrets: the test containers get no host environment and no network (see README, "Run it").
+name: Re-verify
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 03:23 UTC on the 1st of each month. Not on the hour: GitHub says scheduled runs can be delayed or dropped at the start of every hour.
+    # GitHub also switches scheduled workflows off in a public repository after 60 days with no repository activity; re-enable them in the Actions tab.
+    - cron: "23 3 1 * *"
+
+permissions:
+  contents: read
+
+jobs:
+  reverify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      # Pinned to a full commit SHA, not a tag. persist-credentials: false keeps the token out of .git/config, because the test containers mount this folder.
+      - name: Check out the repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The run needs about 5 GB of Docker images. GitHub's docs list 14 GB of storage for ubuntu-latest, but runner-images issue 14777 reports about
+      # 90 GB free on the root disk of a standard Ubuntu 26.04 runner, so no space-freeing step is used. These lines record what this run actually had.
+      - name: Record runner disk and Docker version
+        run: |
+          df -h /
+          docker version --format 'Docker server {{.Server.Version}}'
+
+      # run_all.sh does not stop when one test run fails, and the repo already holds an older copy of every results folder.
+      # Delete those so a run that fails cannot pass on the old files: check_claims.py then reports it as missing.
+      - name: Remove the committed results and logs
+        run: rm -rf results/*/ results/summary.json logs
+
+      - name: Run the whole test
+        run: ./run_all.sh
+
+      - name: Check the README claims
+        run: python3 common/check_claims.py results/summary.json
+
+      # extra/README.md gives one Docker-only command for each extra review test, to run after run_all.sh has built the images.
+      # They only have to finish without an error. Their numbers are not checked here, so this does not re-verify the table entries marked with a dagger.
+      - name: Run the extra review tests (finish without error only)
+        run: |
+          ./extra/qx_run.sh
+          docker run --rm --network none -v "$PWD":/work dcanary-lancedb:1 python -I /work/extra/lx_probe.py default /tmp/lx_default
+          docker run --rm --network none -v "$PWD":/work dcanary-lancedb:1 python -I /work/extra/lx_probe.py nocomp /tmp/lx_nocomp
+          docker run --rm --network none -v "$PWD":/work dcanary-lancedb:1 python -I /work/extra/lx_precompact.py nocomp /tmp/lx_precompact_nocomp
+          docker run --rm --network none -v "$PWD":/work dcanary-lancedb:1 python -I /work/extra/lx_precompact_thr0.py nocomp /tmp/lx_precompact_thr0_nocomp
+          docker run --rm --network none -v "$PWD":/work dcanary-mem0:1 bash /work/extra/m0_run_in_container.sh
+
+      - name: Record disk use at the end
+        if: always()
+        run: |
+          df -h /
+          docker system df
+
+      - name: Upload results and logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reverify-results
+          path: |
+            results/
+            logs/
+            extra/results/
