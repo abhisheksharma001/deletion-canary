@@ -1,6 +1,27 @@
 # deletion-canary
 
-A small, reproducible test of what stays on disk after you delete a record in **Mem0 2.2.1**, **Qdrant 1.20.3**, **LanceDB 0.42.1** and **Fieldjay** (commit `ed75828`).
+**You called `delete()`. Is the data gone?**
+
+A small, reproducible Docker test of what stays on disk after you delete a record in **Mem0 2.2.1**, **Qdrant 1.20.3**, **LanceDB 0.42.1** and **Fieldjay** (commit `ed75828`).
+
+**Short answer, for these versions and settings:** in Mem0, Qdrant and LanceDB, a normal delete left the deleted text on disk, even though reads and search stopped returning it. In Mem0, the deleted text is still returned by its own `history()` call. Fieldjay's delete removed the text in a normal run, but not while another program had its database open.
+
+```python
+# Simplified from mem0/driver.py (Mem0 2.2.1, local Qdrant + SQLite history)
+m.delete(memory_id)          # delete the canary record
+# ...restart...
+m.get(memory_id)             # -> nothing
+m.search("...", filters=...) # -> canary not returned
+m.history(memory_id)         # -> 2 rows, both still holding the deleted text:
+                             #    ADD    (new_memory = deleted text)
+                             #    DELETE (old_memory = deleted text)
+```
+
+Raw output for that run: `results/mem0_small_one_tail0/verify_after_restart.json`.
+
+## Why this exists
+
+This test came out of building Fieldjay, a memory engine for AI agents. Fieldjay's delete is meant to remove the text from disk, not just hide it from search. Before saying that in public, I wanted to know what "delete" does in the tools people already use, and to check it by scanning the files rather than by reading the docs. I couldn't find a test that did that, so I wrote one, then ran it on Fieldjay too.
 
 ## How it works
 
@@ -63,6 +84,14 @@ You need only Docker. No packages are installed on your machine, but the run bui
 ## Related reports
 
 - Mem0 issues #8076 and #7452 report the history and message retention and have independent reproductions. #6512 is a feature request for a `disable_history` option.
+
+## Found something different?
+
+Open an issue with your tool version, settings and the `results/` folder from your run. Results that disagree with this table are the most useful ones.
+
+## Who made this
+
+Abhishek Sharma ([GitHub](https://github.com/abhisheksharma001)). I'm building [Fieldjay](https://github.com/abhisheksharma001/memory-kingdom). For questions, corrections or a chat about deleting data from AI agent memory, open an issue here.
 
 ## License
 
