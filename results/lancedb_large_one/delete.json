@@ -1,0 +1,10 @@
+{
+ "phase": "delete",
+ "size": "large",
+ "variant": "one",
+ "n_ordinary": 5000,
+ "lancedb": "0.42.1",
+ "call": "table.delete(\"id = 900000001\")",
+ "rows_after": 5004,
+ "versions": 22
+}

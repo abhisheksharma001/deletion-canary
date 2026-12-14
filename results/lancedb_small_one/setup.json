@@ -1,0 +1,9 @@
+{
+ "phase": "setup",
+ "size": "small",
+ "variant": "one",
+ "n_ordinary": 20,
+ "lancedb": "0.42.1",
+ "versions": 3,
+ "rows": 25
+}

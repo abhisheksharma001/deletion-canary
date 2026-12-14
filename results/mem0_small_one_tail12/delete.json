@@ -1,0 +1,11 @@
+{
+ "phase": "delete",
+ "size": "small",
+ "variant": "one",
+ "tail": 12,
+ "n_ordinary": 20,
+ "call": "Memory.delete(memory_id)",
+ "result": {
+  "message": "Memory deleted successfully!"
+ }
+}

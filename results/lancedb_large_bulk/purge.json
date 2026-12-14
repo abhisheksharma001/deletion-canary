@@ -1,0 +1,12 @@
+{
+ "phase": "purge",
+ "size": "large",
+ "variant": "bulk",
+ "n_ordinary": 5000,
+ "lancedb": "0.42.1",
+ "optimize_signature": "(*, cleanup_older_than: 'Optional[timedelta]' = None, delete_unverified: 'bool' = False, retrain: 'bool' = False, compaction_options: 'Optional[CompactionOptions]' = None)",
+ "call": "table.optimize(cleanup_older_than=timedelta(0))",
+ "optimize_result": "None",
+ "versions_after": 1,
+ "rows_after": 3754
+}

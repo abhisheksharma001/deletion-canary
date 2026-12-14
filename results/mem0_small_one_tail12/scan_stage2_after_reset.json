@@ -1,0 +1,129 @@
+{
+ "stage": "stage2_after_reset",
+ "roots": [
+  "/work/data/mem0_small_one_tail12"
+ ],
+ "hits": [],
+ "files": [
+  {
+   "file": "mem0_small_one_tail12/history.db",
+   "size": 36864
+  },
+  {
+   "file": "mem0_small_one_tail12/mem0home/config.json",
+   "size": 57
+  },
+  {
+   "file": "mem0_small_one_tail12/qdrant/.lock",
+   "size": 13
+  },
+  {
+   "file": "mem0_small_one_tail12/qdrant/meta.json",
+   "size": 616
+  },
+  {
+   "file": "mem0_small_one_tail12/qdrant/collection/mem0/storage.sqlite",
+   "size": 12288
+  }
+ ],
+ "sqlite": [
+  {
+   "file": "mem0_small_one_tail12/history.db",
+   "tables": {
+    "history": 0,
+    "messages": 0
+   },
+   "rows_with_hits": [],
+   "errors": [],
+   "page_count": 9,
+   "freelist_count": 4,
+   "journal_mode": "delete",
+   "freelist_pages_listed": 4
+  },
+  {
+   "file": "mem0_small_one_tail12/qdrant/collection/mem0/storage.sqlite",
+   "tables": {
+    "points": 0
+   },
+   "rows_with_hits": [],
+   "errors": [],
+   "page_count": 3,
+   "freelist_count": 0,
+   "journal_mode": "delete",
+   "freelist_pages_listed": 0
+  }
+ ],
+ "errors": [],
+ "pattern_names": [
+  "DEL/text/b64_align0",
+  "DEL/text/b64_align1",
+  "DEL/text/b64_align2",
+  "DEL/text/utf16be",
+  "DEL/text/utf16le",
+  "DEL/text/utf8",
+  "DEL/vector/cbor_full",
+  "DEL/vector/cbor_half",
+  "DEL/vector/f32le_full",
+  "DEL/vector/f32le_half",
+  "DEL/vector/f64be_full",
+  "DEL/vector/f64be_half",
+  "DEL/vector/f64le_full",
+  "DEL/vector/f64le_half",
+  "DEL/vector/f64pickle_full",
+  "DEL/vector/f64pickle_half",
+  "DEL/vector/json_text",
+  "DEL/vector/json_text_compact",
+  "KEEP/text/b64_align0",
+  "KEEP/text/b64_align1",
+  "KEEP/text/b64_align2",
+  "KEEP/text/utf16be",
+  "KEEP/text/utf16le",
+  "KEEP/text/utf8",
+  "KEEP/vector/cbor_full",
+  "KEEP/vector/cbor_half",
+  "KEEP/vector/f32le_full",
+  "KEEP/vector/f32le_half",
+  "KEEP/vector/f64be_full",
+  "KEEP/vector/f64be_half",
+  "KEEP/vector/f64le_full",
+  "KEEP/vector/f64le_half",
+  "KEEP/vector/f64pickle_full",
+  "KEEP/vector/f64pickle_half",
+  "KEEP/vector/json_text",
+  "KEEP/vector/json_text_compact",
+  "NONE/text/b64_align0",
+  "NONE/text/b64_align1",
+  "NONE/text/b64_align2",
+  "NONE/text/utf16be",
+  "NONE/text/utf16le",
+  "NONE/text/utf8",
+  "NONE/vector/cbor_full",
+  "NONE/vector/cbor_half",
+  "NONE/vector/f32le_full",
+  "NONE/vector/f32le_half",
+  "NONE/vector/f64be_full",
+  "NONE/vector/f64be_half",
+  "NONE/vector/f64le_full",
+  "NONE/vector/f64le_half",
+  "NONE/vector/f64pickle_full",
+  "NONE/vector/f64pickle_half",
+  "NONE/vector/json_text",
+  "NONE/vector/json_text_compact"
+ ],
+ "totals": {
+  "DEL": {
+   "text": 0,
+   "vector": 0
+  },
+  "KEEP": {
+   "text": 0,
+   "vector": 0
+  },
+  "NONE": {
+   "text": 0,
+   "vector": 0
+  }
+ },
+ "files_scanned": 5,
+ "bytes_scanned": 49838
+}

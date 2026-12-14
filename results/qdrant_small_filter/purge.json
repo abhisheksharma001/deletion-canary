@@ -1,0 +1,47 @@
+{
+ "phase": "purge",
+ "size": "small",
+ "variant": "filter",
+ "n_ordinary": 20,
+ "attempts": [
+  {
+   "deleted_threshold": 0.0,
+   "vacuum_min_vector_number": 1,
+   "accepted": false,
+   "error": "Unexpected Response: 422 (Unprocessable Entity)\nRaw response content:\nb'{\"status\":{\"error\":\"Validation error in JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]\"},\"time\":0.0}'"
+  },
+  {
+   "deleted_threshold": 0.0,
+   "vacuum_min_vector_number": 100,
+   "accepted": true
+  }
+ ],
+ "accepted": [
+  0.0,
+  100
+ ],
+ "waited_s": 15.0,
+ "info": {
+  "status": "green",
+  "optimizer_status": "ok",
+  "points_count": 21,
+  "indexed_vectors_count": 0,
+  "segments_count": 8,
+  "optimizers_config": {
+   "deleted_threshold": 0.0,
+   "vacuum_min_vector_number": 100,
+   "default_segment_number": 0,
+   "max_segment_size": null,
+   "memmap_threshold": null,
+   "indexing_threshold": 10000,
+   "flush_interval_sec": 5,
+   "max_optimization_threads": null,
+   "prevent_unoptimized": null
+  },
+  "wal_config": {
+   "wal_capacity_mb": 32,
+   "wal_segments_ahead": 0,
+   "wal_retain_closed": 1
+  }
+ }
+}

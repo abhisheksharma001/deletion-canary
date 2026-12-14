@@ -1,0 +1,80 @@
+           _                 _    
+  __ _  __| |_ __ __ _ _ __ | |_  
+ / _` |/ _` | '__/ _` | '_ \| __| 
+| (_| | (_| | | | (_| | | | | |_  
+ \__, |\__,_|_|  \__,_|_| |_|\__| 
+    |_|                           
+
+Version: 1.20.3, build: 0e7061a7
+Access web UI at http://localhost:6333/dashboard
+Agentic Skills: https://skills.qdrant.tech/
+
+2026-12-07T20:58:34.449793Z  INFO storage::content_manager::consensus::persistent: Loading raft state from ./storage/raft_state.json
+2026-12-07T20:58:34.457223Z  INFO storage::content_manager::toc: Loading collection: canary
+2026-12-07T20:58:34.487623Z  INFO collection::shards::local_shard: Recovering shard ./storage/collections/canary/0: 0/23 (0%)
+2026-12-07T20:58:34.553143Z  INFO collection::shards::local_shard: Recovered collection canary: 23/23 (100%)
+2026-12-07T20:58:34.553644Z  INFO qdrant: Distributed mode disabled
+2026-12-07T20:58:34.553687Z  INFO qdrant: Telemetry reporting disabled
+2026-12-07T20:58:34.564791Z  INFO qdrant::actix: REST transport settings: keep_alive=5s, client_request_timeout=5s, client_disconnect_timeout=5s
+2026-12-07T20:58:34.564848Z  INFO qdrant::actix: TLS disabled for REST API
+2026-12-07T20:58:34.564918Z  INFO qdrant::actix: Qdrant HTTP listening on 6333
+2026-12-07T20:58:34.564946Z  INFO actix_server::builder: starting 17 workers
+2026-12-07T20:58:34.564951Z  INFO actix_server::server: Actix runtime found; starting in Actix runtime
+2026-12-07T20:58:34.564953Z  INFO actix_server::server: starting service: "actix-web-service-0.0.0.0:6333", workers: 17, listening on: 0.0.0.0:6333
+2026-12-07T20:58:34.569913Z  INFO qdrant::tonic: Qdrant gRPC listening on 6334
+2026-12-07T20:58:34.570001Z  INFO qdrant::tonic: TLS disabled for gRPC API
+2026-12-07T20:58:35.234797Z  INFO actix_web::middleware::logger: 192.168.0.3 "GET /collections HTTP/1.1" 200 94 "-" "python-client/1.20.0 python/3.12.14" 0.000272
+2026-12-07T20:58:36.089445Z  INFO actix_web::middleware::logger: 192.168.0.3 "PATCH /collections/canary HTTP/1.1" 422 146 "-" "python-client/1.20.0 python/3.12.14" 0.000533
+2026-12-07T20:58:36.090898Z  INFO storage::content_manager::toc::collection_meta_ops: Updating collection canary
+2026-12-07T20:58:36.095420Z  INFO actix_web::middleware::logger: 192.168.0.3 "PATCH /collections/canary HTTP/1.1" 200 71 "-" "python-client/1.20.0 python/3.12.14" 0.004661
+2026-12-07T20:58:36.098983Z  INFO actix_web::middleware::logger: 192.168.0.3 "GET /collections/canary HTTP/1.1" 200 494 "-" "python-client/1.20.0 python/3.12.14" 0.002463
+2026-12-07T20:58:38.107063Z  INFO actix_web::middleware::logger: 192.168.0.3 "GET /collections/canary HTTP/1.1" 200 493 "-" "python-client/1.20.0 python/3.12.14" 0.001221
+2026-12-07T20:58:53.115805Z  INFO actix_web::middleware::logger: 192.168.0.3 "GET /collections/canary HTTP/1.1" 200 493 "-" "python-client/1.20.0 python/3.12.14" 0.000745
+2026-12-07T20:58:53.328881Z  INFO actix_server::server: SIGTERM received; starting graceful shutdown
+2026-12-07T20:58:53.328944Z  INFO actix_server::worker: shutting down idle worker
+2026-12-07T20:58:53.328934Z  INFO actix_server::worker: shutting down idle worker
+2026-12-07T20:58:53.328952Z  INFO actix_server::worker: shutting down idle worker
+2026-12-07T20:58:53.328929Z  INFO actix_server::accept: accept thread stopped
+           _                 _    
+  __ _  __| |_ __ __ _ _ __ | |_  
+ / _` |/ _` | '__/ _` | '_ \| __| 
+| (_| | (_| | | | (_| | | | | |_  
+ \__, |\__,_|_|  \__,_|_| |_|\__| 
+    |_|                           
+
+Version: 1.20.3, build: 0e7061a7
+Access web UI at http://localhost:6333/dashboard
+Agentic Skills: https://skills.qdrant.tech/
+
+2026-12-07T20:58:53.564845Z  INFO storage::content_manager::consensus::persistent: Loading raft state from ./storage/raft_state.json
+2026-12-07T20:58:53.570791Z  INFO storage::content_manager::toc: Loading collection: canary
+2026-12-07T20:58:53.592282Z  INFO collection::shards::local_shard: Recovering shard ./storage/collections/canary/0: 0/1 (0%)
+2026-12-07T20:58:53.636275Z  INFO collection::shards::local_shard: Recovered collection canary: 1/1 (100%)
+2026-12-07T20:58:53.636613Z  INFO qdrant: Distributed mode disabled
+2026-12-07T20:58:53.636638Z  INFO qdrant: Telemetry reporting disabled
+2026-12-07T20:58:53.645730Z  INFO qdrant::actix: REST transport settings: keep_alive=5s, client_request_timeout=5s, client_disconnect_timeout=5s
+2026-12-07T20:58:53.645783Z  INFO qdrant::actix: TLS disabled for REST API
+2026-12-07T20:58:53.645813Z  INFO qdrant::actix: Qdrant HTTP listening on 6333
+2026-12-07T20:58:53.645856Z  INFO actix_server::builder: starting 17 workers
+2026-12-07T20:58:53.646035Z  INFO actix_server::server: Actix runtime found; starting in Actix runtime
+2026-12-07T20:58:53.646102Z  INFO actix_server::server: starting service: "actix-web-service-0.0.0.0:6333", workers: 17, listening on: 0.0.0.0:6333
+2026-12-07T20:58:53.649368Z  INFO qdrant::tonic: Qdrant gRPC listening on 6334
+2026-12-07T20:58:53.649424Z  INFO qdrant::tonic: TLS disabled for gRPC API
+2026-12-07T20:58:54.257303Z  INFO actix_web::middleware::logger: 192.168.0.3 "GET /collections HTTP/1.1" 200 94 "-" "python-client/1.20.0 python/3.12.14" 0.000195
+2026-12-07T20:58:55.148816Z  INFO actix_web::middleware::logger: 192.168.0.3 "POST /collections/canary/points/scroll HTTP/1.1" 200 4991 "-" "python-client/1.20.0 python/3.12.14" 0.003342
+2026-12-07T20:58:55.153124Z  INFO actix_web::middleware::logger: 192.168.0.3 "POST /collections/canary/points/scroll HTTP/1.1" 200 5007 "-" "python-client/1.20.0 python/3.12.14" 0.001910
+2026-12-07T20:58:55.157057Z  INFO actix_web::middleware::logger: 192.168.0.3 "POST /collections/canary/points/scroll HTTP/1.1" 200 4864 "-" "python-client/1.20.0 python/3.12.14" 0.002209
+2026-12-07T20:58:55.160307Z  INFO actix_web::middleware::logger: 192.168.0.3 "POST /collections/canary/points/scroll HTTP/1.1" 200 4917 "-" "python-client/1.20.0 python/3.12.14" 0.001708
+2026-12-07T20:58:55.163776Z  INFO actix_web::middleware::logger: 192.168.0.3 "POST /collections/canary/points/scroll HTTP/1.1" 200 4869 "-" "python-client/1.20.0 python/3.12.14" 0.001974
+2026-12-07T20:58:55.166408Z  INFO actix_web::middleware::logger: 192.168.0.3 "POST /collections/canary/points/scroll HTTP/1.1" 200 4937 "-" "python-client/1.20.0 python/3.12.14" 0.001317
+2026-12-07T20:58:55.169176Z  INFO actix_web::middleware::logger: 192.168.0.3 "POST /collections/canary/points/scroll HTTP/1.1" 200 4881 "-" "python-client/1.20.0 python/3.12.14" 0.001379
+2026-12-07T20:58:55.171578Z  INFO actix_web::middleware::logger: 192.168.0.3 "POST /collections/canary/points/scroll HTTP/1.1" 200 4893 "-" "python-client/1.20.0 python/3.12.14" 0.001277
+2026-12-07T20:58:55.173997Z  INFO actix_web::middleware::logger: 192.168.0.3 "POST /collections/canary/points/scroll HTTP/1.1" 200 4920 "-" "python-client/1.20.0 python/3.12.14" 0.001201
+2026-12-07T20:58:55.176470Z  INFO actix_web::middleware::logger: 192.168.0.3 "POST /collections/canary/points/scroll HTTP/1.1" 200 4887 "-" "python-client/1.20.0 python/3.12.14" 0.001291
+2026-12-07T20:58:55.178292Z  INFO actix_web::middleware::logger: 192.168.0.3 "POST /collections/canary/points/scroll HTTP/1.1" 200 244 "-" "python-client/1.20.0 python/3.12.14" 0.000300
+2026-12-07T20:58:55.179762Z  INFO actix_web::middleware::logger: 192.168.0.3 "POST /collections/canary/points HTTP/1.1" 200 69 "-" "python-client/1.20.0 python/3.12.14" 0.000131
+2026-12-07T20:58:55.180834Z  INFO actix_web::middleware::logger: 192.168.0.3 "POST /collections/canary/points HTTP/1.1" 200 167 "-" "python-client/1.20.0 python/3.12.14" 0.000198
+2026-12-07T20:58:55.182358Z  INFO actix_web::middleware::logger: 192.168.0.3 "POST /collections/canary/points/query HTTP/1.1" 200 241 "-" "python-client/1.20.0 python/3.12.14" 0.000687
+2026-12-07T20:58:55.183765Z  INFO actix_web::middleware::logger: 192.168.0.3 "POST /collections/canary/points/query HTTP/1.1" 200 190 "-" "python-client/1.20.0 python/3.12.14" 0.000300
+2026-12-07T20:58:55.184434Z  INFO actix_web::middleware::logger: 192.168.0.3 "GET /collections/canary HTTP/1.1" 200 494 "-" "python-client/1.20.0 python/3.12.14" 0.000182
+2026-12-07T20:58:55.405624Z  INFO actix_server::server: SIGTERM received; starting graceful shutdown

@@ -1,0 +1,25 @@
+[02:26:49] RUN qdrant_small_one: server qdrant/qdrant:v1.20.3 started
+ready
+[02:26:50] setup
+{"phase": "setup", "size": "small", "variant": "one", "n_ordinary": 20}
+[02:26:51] server stopped; exit code 143 (143 = ended by SIGTERM); graceful-shutdown log line present: 1
+{"stage": "stage0_before_delete", "files": 108, "bytes": 453253429, "totals": {"DEL": {"text": 2, "vector": 2}, "KEEP": {"text": 2, "vector": 2}, "NONE": {"text": 0, "vector": 0}}}
+ready
+{"phase": "verify", "size": "small", "variant": "one", "n_ordinary": 20, "points_returned_by_scroll": 25, "DEL_in_scroll": true, "KEEP_in_scroll": true, "NONE_in_scroll": false, "retrieve_DEL_id": 1, "retrieve_KEEP_id": 1, "search_by_DEL_vector_top5": [{"id": 900000001, "score": 1.0, "has_DEL_text": true}, {"id": 900001001, "score": 0.25, "has_DEL_text": false}, {"id": 11, "score": 0.2188, "has_DEL_text": false}, {"id": 17, "score": 0.1875, "has_DEL_text": false}, {"id": 0, "score": 0.125, "has_DEL_text": false}], "search_by_DEL_vector_returns_DEL": true, "search_by_KEEP_vector_top1_is_KEEP": true, "tag": "before_delete"}
+[02:27:04] delete (one)
+{"phase": "delete", "size": "small", "variant": "one", "n_ordinary": 20, "call": "client.delete(points_selector=PointIdsList([DEL_ID]), wait=True)", "result": "completed"}
+[02:27:05] server stopped; exit code 143 (143 = ended by SIGTERM); graceful-shutdown log line present: 1
+ready
+[02:27:06] restart 1 done; verify through the API
+{"phase": "verify", "size": "small", "variant": "one", "n_ordinary": 20, "points_returned_by_scroll": 24, "DEL_in_scroll": false, "KEEP_in_scroll": true, "NONE_in_scroll": false, "retrieve_DEL_id": 0, "retrieve_KEEP_id": 1, "search_by_DEL_vector_top5": [{"id": 900001001, "score": 0.25, "has_DEL_text": false}, {"id": 11, "score": 0.2188, "has_DEL_text": false}, {"id": 17, "score": 0.1875, "has_DEL_text": false}, {"id": 16, "score": 0.125, "has_DEL_text": false}, {"id": 4, "score": 0.125, "has_DEL_text": false}], "search_by_DEL_vector_returns_DEL": false, "search_by_KEEP_vector_top1_is_KEEP": true, "tag": "after_restart"}
+[02:27:08] server stopped; exit code 143 (143 = ended by SIGTERM); graceful-shutdown log line present: 0
+{"stage": "stage1_after_delete", "files": 117, "bytes": 520362846, "totals": {"DEL": {"text": 3, "vector": 3}, "KEEP": {"text": 3, "vector": 3}, "NONE": {"text": 0, "vector": 0}}}
+ready
+[02:27:22] purge (documented: lower vacuum thresholds)
+{"phase": "purge", "size": "small", "variant": "one", "n_ordinary": 20, "attempts": [{"deleted_threshold": 0.0, "vacuum_min_vector_number": 1, "accepted": false, "error": "Unexpected Response: 422 (Unprocessable Entity)\nRaw response content:\nb'{\"status\":{\"error\":\"Validation error in JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]\"},\"time\":0.0}'"}, {"deleted_threshold": 0.0, "vacuum_min_vector_number": 100, "accepted": true}], "accepted": [0.0, 100], "waited_s": 15.0}
+[02:27:39] server stopped; exit code 143 (143 = ended by SIGTERM); graceful-shutdown log line present: 0
+ready
+{"phase": "verify", "size": "small", "variant": "one", "n_ordinary": 20, "points_returned_by_scroll": 24, "DEL_in_scroll": false, "KEEP_in_scroll": true, "NONE_in_scroll": false, "retrieve_DEL_id": 0, "retrieve_KEEP_id": 1, "search_by_DEL_vector_top5": [{"id": 900001001, "score": 0.25, "has_DEL_text": false}, {"id": 11, "score": 0.2188, "has_DEL_text": false}, {"id": 17, "score": 0.1875, "has_DEL_text": false}, {"id": 4, "score": 0.125, "has_DEL_text": false}, {"id": 0, "score": 0.125, "has_DEL_text": false}], "search_by_DEL_vector_returns_DEL": false, "search_by_KEEP_vector_top1_is_KEEP": true, "tag": "after_purge"}
+[02:27:42] server stopped; exit code 143 (143 = ended by SIGTERM); graceful-shutdown log line present: 0
+{"stage": "stage2_after_purge", "files": 121, "bytes": 553917389, "totals": {"DEL": {"text": 4, "vector": 4}, "KEEP": {"text": 3, "vector": 3}, "NONE": {"text": 0, "vector": 0}}}
+[02:27:56] done

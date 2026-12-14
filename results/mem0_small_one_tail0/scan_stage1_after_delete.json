@@ -1,0 +1,240 @@
+{
+ "stage": "stage1_after_delete",
+ "roots": [
+  "/work/data/mem0_small_one_tail0"
+ ],
+ "hits": [
+  {
+   "canary": "DEL",
+   "kind": "text",
+   "encoding": "utf8",
+   "file": "mem0_small_one_tail0/history.db",
+   "count": 3,
+   "first_offsets": [
+    14123,
+    21793,
+    27700
+   ],
+   "in_sqlite_free_pages": 0
+  },
+  {
+   "canary": "KEEP",
+   "kind": "text",
+   "encoding": "utf8",
+   "file": "mem0_small_one_tail0/history.db",
+   "count": 2,
+   "first_offsets": [
+    13965,
+    21625
+   ],
+   "in_sqlite_free_pages": 0
+  },
+  {
+   "canary": "KEEP",
+   "kind": "text",
+   "encoding": "utf8",
+   "file": "mem0_small_one_tail0/qdrant/collection/mem0/storage.sqlite",
+   "count": 2,
+   "first_offsets": [
+    34137,
+    34205
+   ],
+   "in_sqlite_free_pages": 0
+  },
+  {
+   "canary": "KEEP",
+   "kind": "vector",
+   "encoding": "f64pickle_full",
+   "file": "mem0_small_one_tail0/qdrant/collection/mem0/storage.sqlite",
+   "count": 1,
+   "first_offsets": [
+    33492
+   ],
+   "in_sqlite_free_pages": 0
+  },
+  {
+   "canary": "KEEP",
+   "kind": "vector",
+   "encoding": "f64pickle_half",
+   "file": "mem0_small_one_tail0/qdrant/collection/mem0/storage.sqlite",
+   "count": 1,
+   "first_offsets": [
+    33492
+   ],
+   "in_sqlite_free_pages": 0
+  }
+ ],
+ "files": [
+  {
+   "file": "mem0_small_one_tail0/history.db",
+   "size": 28672
+  },
+  {
+   "file": "mem0_small_one_tail0/mem0home/config.json",
+   "size": 57
+  },
+  {
+   "file": "mem0_small_one_tail0/qdrant/.lock",
+   "size": 13
+  },
+  {
+   "file": "mem0_small_one_tail0/qdrant/meta.json",
+   "size": 616
+  },
+  {
+   "file": "mem0_small_one_tail0/qdrant/collection/mem0/storage.sqlite",
+   "size": 53248
+  }
+ ],
+ "sqlite": [
+  {
+   "file": "mem0_small_one_tail0/history.db",
+   "tables": {
+    "history": 29,
+    "messages": 28
+   },
+   "rows_with_hits": [
+    {
+     "table": "history",
+     "column": "new_memory",
+     "canary": "DEL",
+     "kind": "text",
+     "rows": 1
+    },
+    {
+     "table": "history",
+     "column": "new_memory",
+     "canary": "KEEP",
+     "kind": "text",
+     "rows": 1
+    },
+    {
+     "table": "history",
+     "column": "old_memory",
+     "canary": "DEL",
+     "kind": "text",
+     "rows": 1
+    },
+    {
+     "table": "messages",
+     "column": "content",
+     "canary": "DEL",
+     "kind": "text",
+     "rows": 1
+    },
+    {
+     "table": "messages",
+     "column": "content",
+     "canary": "KEEP",
+     "kind": "text",
+     "rows": 1
+    }
+   ],
+   "errors": [],
+   "page_count": 7,
+   "freelist_count": 0,
+   "journal_mode": "delete",
+   "freelist_pages_listed": 0
+  },
+  {
+   "file": "mem0_small_one_tail0/qdrant/collection/mem0/storage.sqlite",
+   "tables": {
+    "points": 27
+   },
+   "rows_with_hits": [
+    {
+     "table": "points",
+     "column": "point",
+     "canary": "KEEP",
+     "kind": "text",
+     "rows": 1
+    },
+    {
+     "table": "points",
+     "column": "point",
+     "canary": "KEEP",
+     "kind": "vector",
+     "rows": 1
+    }
+   ],
+   "errors": [],
+   "page_count": 13,
+   "freelist_count": 0,
+   "journal_mode": "delete",
+   "freelist_pages_listed": 0
+  }
+ ],
+ "errors": [],
+ "pattern_names": [
+  "DEL/text/b64_align0",
+  "DEL/text/b64_align1",
+  "DEL/text/b64_align2",
+  "DEL/text/utf16be",
+  "DEL/text/utf16le",
+  "DEL/text/utf8",
+  "DEL/vector/cbor_full",
+  "DEL/vector/cbor_half",
+  "DEL/vector/f32le_full",
+  "DEL/vector/f32le_half",
+  "DEL/vector/f64be_full",
+  "DEL/vector/f64be_half",
+  "DEL/vector/f64le_full",
+  "DEL/vector/f64le_half",
+  "DEL/vector/f64pickle_full",
+  "DEL/vector/f64pickle_half",
+  "DEL/vector/json_text",
+  "DEL/vector/json_text_compact",
+  "KEEP/text/b64_align0",
+  "KEEP/text/b64_align1",
+  "KEEP/text/b64_align2",
+  "KEEP/text/utf16be",
+  "KEEP/text/utf16le",
+  "KEEP/text/utf8",
+  "KEEP/vector/cbor_full",
+  "KEEP/vector/cbor_half",
+  "KEEP/vector/f32le_full",
+  "KEEP/vector/f32le_half",
+  "KEEP/vector/f64be_full",
+  "KEEP/vector/f64be_half",
+  "KEEP/vector/f64le_full",
+  "KEEP/vector/f64le_half",
+  "KEEP/vector/f64pickle_full",
+  "KEEP/vector/f64pickle_half",
+  "KEEP/vector/json_text",
+  "KEEP/vector/json_text_compact",
+  "NONE/text/b64_align0",
+  "NONE/text/b64_align1",
+  "NONE/text/b64_align2",
+  "NONE/text/utf16be",
+  "NONE/text/utf16le",
+  "NONE/text/utf8",
+  "NONE/vector/cbor_full",
+  "NONE/vector/cbor_half",
+  "NONE/vector/f32le_full",
+  "NONE/vector/f32le_half",
+  "NONE/vector/f64be_full",
+  "NONE/vector/f64be_half",
+  "NONE/vector/f64le_full",
+  "NONE/vector/f64le_half",
+  "NONE/vector/f64pickle_full",
+  "NONE/vector/f64pickle_half",
+  "NONE/vector/json_text",
+  "NONE/vector/json_text_compact"
+ ],
+ "totals": {
+  "DEL": {
+   "text": 3,
+   "vector": 0
+  },
+  "KEEP": {
+   "text": 4,
+   "vector": 1
+  },
+  "NONE": {
+   "text": 0,
+   "vector": 0
+  }
+ },
+ "files_scanned": 5,
+ "bytes_scanned": 82606
+}

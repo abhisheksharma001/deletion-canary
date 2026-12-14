@@ -1,0 +1,25 @@
+[02:31:46] RUN qdrant_xlarge_bulk: server qdrant/qdrant:v1.20.3 started
+ready
+[02:31:47] setup
+{"phase": "setup", "size": "xlarge", "variant": "bulk", "n_ordinary": 20000}
+[02:31:49] server stopped; exit code 143 (143 = ended by SIGTERM); graceful-shutdown log line present: 1
+{"stage": "stage0_before_delete", "files": 114, "bytes": 621025602, "totals": {"DEL": {"text": 2, "vector": 2}, "KEEP": {"text": 2, "vector": 2}, "NONE": {"text": 0, "vector": 0}}}
+ready
+{"phase": "verify", "size": "xlarge", "variant": "bulk", "n_ordinary": 20000, "points_returned_by_scroll": 20005, "DEL_in_scroll": true, "KEEP_in_scroll": true, "NONE_in_scroll": false, "retrieve_DEL_id": 1, "retrieve_KEEP_id": 1, "search_by_DEL_vector_top5": [{"id": 900000001, "score": 1.0, "has_DEL_text": true}, {"id": 17309, "score": 0.4375, "has_DEL_text": false}, {"id": 3087, "score": 0.4375, "has_DEL_text": false}, {"id": 7804, "score": 0.4375, "has_DEL_text": false}, {"id": 2361, "score": 0.4375, "has_DEL_text": false}], "search_by_DEL_vector_returns_DEL": true, "search_by_KEEP_vector_top1_is_KEEP": true, "tag": "before_delete"}
+[02:32:07] delete (bulk)
+{"phase": "delete", "size": "xlarge", "variant": "bulk", "n_ordinary": 20000, "call": "client.delete(points_selector=PointIdsList([DEL_ID + 5000 ordinary ids]), wait=True)", "result": "completed"}
+[02:32:08] server stopped; exit code 143 (143 = ended by SIGTERM); graceful-shutdown log line present: 1
+ready
+[02:32:09] restart 1 done; verify through the API
+{"phase": "verify", "size": "xlarge", "variant": "bulk", "n_ordinary": 20000, "points_returned_by_scroll": 15004, "DEL_in_scroll": false, "KEEP_in_scroll": true, "NONE_in_scroll": false, "retrieve_DEL_id": 0, "retrieve_KEEP_id": 1, "search_by_DEL_vector_top5": [{"id": 17309, "score": 0.4375, "has_DEL_text": false}, {"id": 3087, "score": 0.4375, "has_DEL_text": false}, {"id": 13290, "score": 0.4375, "has_DEL_text": false}, {"id": 2361, "score": 0.4375, "has_DEL_text": false}, {"id": 8442, "score": 0.4375, "has_DEL_text": false}], "search_by_DEL_vector_returns_DEL": false, "search_by_KEEP_vector_top1_is_KEEP": true, "tag": "after_restart"}
+[02:32:11] server stopped; exit code 143 (143 = ended by SIGTERM); graceful-shutdown log line present: 1
+{"stage": "stage1_after_delete", "files": 251, "bytes": 1175869316, "totals": {"DEL": {"text": 3, "vector": 2}, "KEEP": {"text": 4, "vector": 3}, "NONE": {"text": 0, "vector": 0}}}
+ready
+[02:32:39] purge (documented: lower vacuum thresholds)
+{"phase": "purge", "size": "xlarge", "variant": "bulk", "n_ordinary": 20000, "attempts": [{"deleted_threshold": 0.0, "vacuum_min_vector_number": 1, "accepted": false, "error": "Unexpected Response: 422 (Unprocessable Entity)\nRaw response content:\nb'{\"status\":{\"error\":\"Validation error in JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]\"},\"time\":0.0}'"}, {"deleted_threshold": 0.0, "vacuum_min_vector_number": 100, "accepted": true}], "accepted": [0.0, 100], "waited_s": 17.0}
+[02:32:57] server stopped; exit code 143 (143 = ended by SIGTERM); graceful-shutdown log line present: 1
+ready
+{"phase": "verify", "size": "xlarge", "variant": "bulk", "n_ordinary": 20000, "points_returned_by_scroll": 15004, "DEL_in_scroll": false, "KEEP_in_scroll": true, "NONE_in_scroll": false, "retrieve_DEL_id": 0, "retrieve_KEEP_id": 1, "search_by_DEL_vector_top5": [{"id": 8442, "score": 0.4375, "has_DEL_text": false}, {"id": 2361, "score": 0.4375, "has_DEL_text": false}, {"id": 13290, "score": 0.4375, "has_DEL_text": false}, {"id": 3087, "score": 0.4375, "has_DEL_text": false}, {"id": 17309, "score": 0.4375, "has_DEL_text": false}], "search_by_DEL_vector_returns_DEL": false, "search_by_KEEP_vector_top1_is_KEEP": true, "tag": "after_purge"}
+[02:32:59] server stopped; exit code 143 (143 = ended by SIGTERM); graceful-shutdown log line present: 1
+{"stage": "stage2_after_purge", "files": 111, "bytes": 484992465, "totals": {"DEL": {"text": 1, "vector": 1}, "KEEP": {"text": 2, "vector": 2}, "NONE": {"text": 0, "vector": 0}}}
+[02:33:11] done

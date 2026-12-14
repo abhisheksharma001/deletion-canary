@@ -1,0 +1,32 @@
+[21:03:12] RUN mem0_small_one_tail0
+[21:03:12] setup (adds N ordinary + canaries through Memory.add with the stub model)
+Failed to load spaCy lemma model: spaCy is not installed. Install it with: pip install mem0ai[nlp]
+fastembed not installed - BM25 keyword search disabled. Install it with: pip install "mem0ai[extras]"
+Failed to load spaCy full model: spaCy is not installed. Install it with: pip install mem0ai[nlp]
+{"phase": "setup", "size": "small", "variant": "one", "tail": 0, "n_ordinary": 20, "state": {"del_id": "18472b82-dd91-4f47-aff8-4a9b7b687094", "del_text": "The user's access code is ZQX-4471-CANARY-DEL.", "keep_id": "6e4be8d6-57f8-4f59-9620-74dc0a095c5c", "keep_text": "The user's access code is ZQX-4471-CANARY-KEEP."}, "history_rows": 28, "messages_rows": 28}
+{"stage": "stage0_before_delete", "files": 5, "bytes": 82606, "totals": {"DEL": {"text": 4, "vector": 1}, "KEEP": {"text": 4, "vector": 1}, "NONE": {"text": 0, "vector": 0}}}
+Failed to load spaCy lemma model: spaCy is not installed. Install it with: pip install mem0ai[nlp]
+Failed to load spaCy full model: spaCy is not installed. Install it with: pip install mem0ai[nlp]
+fastembed not installed - BM25 keyword search disabled. Install it with: pip install "mem0ai[extras]"
+{"phase": "verify", "size": "small", "variant": "one", "tail": 0, "n_ordinary": 20, "get_DEL_returns_record": true, "get_all_u_del_count": 4, "get_all_u_del_has_DEL": true, "search_DEL_text_returns_DEL": true, "search_KEEP_text_returns_KEEP": true, "get_all_u_keep_count": 4, "search_NONE_returns_NONE": false, "history_rows_for_DEL_memory": [{"event": "ADD", "old_has_DEL": false, "new_has_DEL": true}], "messages_via_internal_reader_u_del_count": 4, "messages_via_internal_reader_u_del_has_DEL": true, "tag": "before_delete", "history_rows_total": 28, "messages_rows_total": 28}
+[21:03:14] delete
+{"phase": "delete", "size": "small", "variant": "one", "tail": 0, "n_ordinary": 20, "call": "Memory.delete(memory_id)", "result": {"message": "Memory deleted successfully!"}}
+[21:03:15] restart (new process) and verify through the tool's own readers
+Failed to load spaCy lemma model: spaCy is not installed. Install it with: pip install mem0ai[nlp]
+Failed to load spaCy full model: spaCy is not installed. Install it with: pip install mem0ai[nlp]
+fastembed not installed - BM25 keyword search disabled. Install it with: pip install "mem0ai[extras]"
+{"phase": "verify", "size": "small", "variant": "one", "tail": 0, "n_ordinary": 20, "get_DEL_returns_record": false, "get_all_u_del_count": 3, "get_all_u_del_has_DEL": false, "search_DEL_text_returns_DEL": false, "search_KEEP_text_returns_KEEP": true, "get_all_u_keep_count": 4, "search_NONE_returns_NONE": false, "history_rows_for_DEL_memory": [{"event": "ADD", "old_has_DEL": false, "new_has_DEL": true}, {"event": "DELETE", "old_has_DEL": true, "new_has_DEL": false}], "messages_via_internal_reader_u_del_count": 4, "messages_via_internal_reader_u_del_has_DEL": true, "tag": "after_restart", "history_rows_total": 29, "messages_rows_total": 28}
+{"stage": "stage1_after_delete", "files": 5, "bytes": 82606, "totals": {"DEL": {"text": 3, "vector": 0}, "KEEP": {"text": 4, "vector": 1}, "NONE": {"text": 0, "vector": 0}}}
+[21:03:16] purge: Memory.reset() is the only purge-like call in 2.2.1 (wipes everyone)
+Resetting all memories
+Resetting index mem0...
+Failed to load spaCy lemma model: spaCy is not installed. Install it with: pip install mem0ai[nlp]
+Failed to load spaCy full model: spaCy is not installed. Install it with: pip install mem0ai[nlp]
+fastembed not installed - BM25 keyword search disabled. Install it with: pip install "mem0ai[extras]"
+{"phase": "reset", "size": "small", "variant": "one", "tail": 0, "n_ordinary": 20, "call": "Memory.reset()", "get_DEL_returns_record": false, "get_all_u_del_count": 0, "get_all_u_del_has_DEL": false, "search_DEL_text_returns_DEL": false, "search_KEEP_text_returns_KEEP": false, "get_all_u_keep_count": 0, "search_NONE_returns_NONE": false, "history_rows_for_DEL_memory": [], "messages_via_internal_reader_u_del_count": 0, "messages_via_internal_reader_u_del_has_DEL": false, "tag": "", "history_rows_total": 0, "messages_rows_total": 0}
+Failed to load spaCy lemma model: spaCy is not installed. Install it with: pip install mem0ai[nlp]
+Failed to load spaCy full model: spaCy is not installed. Install it with: pip install mem0ai[nlp]
+fastembed not installed - BM25 keyword search disabled. Install it with: pip install "mem0ai[extras]"
+{"phase": "verify", "size": "small", "variant": "one", "tail": 0, "n_ordinary": 20, "get_DEL_returns_record": false, "get_all_u_del_count": 0, "get_all_u_del_has_DEL": false, "search_DEL_text_returns_DEL": false, "search_KEEP_text_returns_KEEP": false, "get_all_u_keep_count": 0, "search_NONE_returns_NONE": false, "history_rows_for_DEL_memory": [], "messages_via_internal_reader_u_del_count": 0, "messages_via_internal_reader_u_del_has_DEL": false, "tag": "after_reset", "history_rows_total": 0, "messages_rows_total": 0}
+{"stage": "stage2_after_reset", "files": 5, "bytes": 41646, "totals": {"DEL": {"text": 0, "vector": 0}, "KEEP": {"text": 0, "vector": 0}, "NONE": {"text": 0, "vector": 0}}}
+[21:03:18] done

@@ -1,0 +1,25 @@
+[02:30:21] RUN qdrant_large_filter: server qdrant/qdrant:v1.20.3 started
+ready
+[02:30:23] setup
+{"phase": "setup", "size": "large", "variant": "filter", "n_ordinary": 5000}
+[02:30:25] server stopped; exit code 143 (143 = ended by SIGTERM); graceful-shutdown log line present: 1
+{"stage": "stage0_before_delete", "files": 113, "bytes": 621025589, "totals": {"DEL": {"text": 2, "vector": 2}, "KEEP": {"text": 2, "vector": 2}, "NONE": {"text": 0, "vector": 0}}}
+ready
+{"phase": "verify", "size": "large", "variant": "filter", "n_ordinary": 5000, "points_returned_by_scroll": 5005, "DEL_in_scroll": true, "KEEP_in_scroll": true, "NONE_in_scroll": false, "retrieve_DEL_id": 1, "retrieve_KEEP_id": 1, "search_by_DEL_vector_top5": [{"id": 900000001, "score": 1.0, "has_DEL_text": true}, {"id": 3087, "score": 0.4375, "has_DEL_text": false}, {"id": 2361, "score": 0.4375, "has_DEL_text": false}, {"id": 1570, "score": 0.4062, "has_DEL_text": false}, {"id": 4147, "score": 0.4062, "has_DEL_text": false}], "search_by_DEL_vector_returns_DEL": true, "search_by_KEEP_vector_top1_is_KEEP": true, "tag": "before_delete"}
+[02:30:43] delete (filter)
+{"phase": "delete", "size": "large", "variant": "filter", "n_ordinary": 5000, "call": "client.delete(points_selector=FilterSelector(user_id == 'u_del'), wait=True)", "result": "completed"}
+[02:30:45] server stopped; exit code 143 (143 = ended by SIGTERM); graceful-shutdown log line present: 1
+ready
+[02:30:47] restart 1 done; verify through the API
+{"phase": "verify", "size": "large", "variant": "filter", "n_ordinary": 5000, "points_returned_by_scroll": 5001, "DEL_in_scroll": false, "KEEP_in_scroll": true, "NONE_in_scroll": false, "retrieve_DEL_id": 0, "retrieve_KEEP_id": 1, "search_by_DEL_vector_top5": [{"id": 2361, "score": 0.4375, "has_DEL_text": false}, {"id": 3087, "score": 0.4375, "has_DEL_text": false}, {"id": 1570, "score": 0.4062, "has_DEL_text": false}, {"id": 4147, "score": 0.4062, "has_DEL_text": false}, {"id": 2187, "score": 0.375, "has_DEL_text": false}], "search_by_DEL_vector_returns_DEL": false, "search_by_KEEP_vector_top1_is_KEEP": true, "tag": "after_restart"}
+[02:30:49] server stopped; exit code 143 (143 = ended by SIGTERM); graceful-shutdown log line present: 0
+{"stage": "stage1_after_delete", "files": 130, "bytes": 621130802, "totals": {"DEL": {"text": 3, "vector": 2}, "KEEP": {"text": 3, "vector": 2}, "NONE": {"text": 0, "vector": 0}}}
+ready
+[02:31:07] purge (documented: lower vacuum thresholds)
+{"phase": "purge", "size": "large", "variant": "filter", "n_ordinary": 5000, "attempts": [{"deleted_threshold": 0.0, "vacuum_min_vector_number": 1, "accepted": false, "error": "Unexpected Response: 422 (Unprocessable Entity)\nRaw response content:\nb'{\"status\":{\"error\":\"Validation error in JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]\"},\"time\":0.0}'"}, {"deleted_threshold": 0.0, "vacuum_min_vector_number": 100, "accepted": true}], "accepted": [0.0, 100], "waited_s": 17.0}
+[02:31:26] server stopped; exit code 143 (143 = ended by SIGTERM); graceful-shutdown log line present: 1
+ready
+{"phase": "verify", "size": "large", "variant": "filter", "n_ordinary": 5000, "points_returned_by_scroll": 5001, "DEL_in_scroll": false, "KEEP_in_scroll": true, "NONE_in_scroll": false, "retrieve_DEL_id": 0, "retrieve_KEEP_id": 1, "search_by_DEL_vector_top5": [{"id": 2361, "score": 0.4375, "has_DEL_text": false}, {"id": 3087, "score": 0.4375, "has_DEL_text": false}, {"id": 4147, "score": 0.4062, "has_DEL_text": false}, {"id": 1570, "score": 0.4062, "has_DEL_text": false}, {"id": 2187, "score": 0.375, "has_DEL_text": false}], "search_by_DEL_vector_returns_DEL": false, "search_by_KEEP_vector_top1_is_KEEP": true, "tag": "after_purge"}
+[02:31:29] server stopped; exit code 143 (143 = ended by SIGTERM); graceful-shutdown log line present: 1
+{"stage": "stage2_after_purge", "files": 131, "bytes": 621130706, "totals": {"DEL": {"text": 1, "vector": 1}, "KEEP": {"text": 2, "vector": 2}, "NONE": {"text": 0, "vector": 0}}}
+[02:31:46] done

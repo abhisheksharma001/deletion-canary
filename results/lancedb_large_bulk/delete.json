@@ -1,0 +1,10 @@
+{
+ "phase": "delete",
+ "size": "large",
+ "variant": "bulk",
+ "n_ordinary": 5000,
+ "lancedb": "0.42.1",
+ "call": "table.delete(\"id IN (<canary + 1250 ordinary ids>)\")",
+ "rows_after": 3754,
+ "versions": 22
+}

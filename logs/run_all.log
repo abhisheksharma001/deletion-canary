@@ -1,0 +1,23 @@
+== scanner self-test
+SELFTEST OK
+qdrant matrix finished
+mem0 matrix finished
+lancedb matrix finished
+run                          valid  | stage0                 | stage1                 | stage2                 | stage3                
+lancedb_large_bulk           True   | text=1 vec=1           | text=1 vec=1           | text=0* vec=0          | text=0* vec=0         
+      note: stage2_after_optimize: text byte-scan is BLIND (live KEPT text not visible after compaction); use the tool-reader evidence (stats)
+      note: stage3_after_delete_unverified: text byte-scan is BLIND (live KEPT text not visible after compaction); use the tool-reader evidence (stats)
+lancedb_large_one            True   | text=1 vec=1           | text=1 vec=1           | text=0* vec=0          | text=0* vec=0         
+      note: stage2_after_optimize: text byte-scan is BLIND (live KEPT text not visible after compaction); use the tool-reader evidence (stats)
+      note: stage3_after_delete_unverified: text byte-scan is BLIND (live KEPT text not visible after compaction); use the tool-reader evidence (stats)
+lancedb_small_one            True   | text=1 vec=1           | text=1 vec=1           | text=0 vec=0           | text=0 vec=0          
+mem0_large_one_tail0         True   | text=4 vec=1           | text=3 vec=0           | text=0 vec=0           | -                     
+mem0_large_user_tail0        True   | text=4 vec=1           | text=3 vec=0           | text=0 vec=0           | -                     
+mem0_small_one_tail0         True   | text=4 vec=1           | text=3 vec=0           | text=0 vec=0           | -                     
+mem0_small_one_tail12        True   | text=3 vec=1           | text=2 vec=0           | text=0 vec=0           | -                     
+mem0_small_user_tail0        True   | text=4 vec=1           | text=3 vec=0           | text=0 vec=0           | -                     
+qdrant_large_filter          True   | text=2 vec=2           | text=3 vec=2           | text=1 vec=1           | -                     
+qdrant_large_one             True   | text=2 vec=2           | text=3 vec=2           | text=2 vec=1           | -                     
+qdrant_small_filter          True   | text=2 vec=2           | text=3 vec=3           | text=4 vec=4           | -                     
+qdrant_small_one             True   | text=2 vec=2           | text=3 vec=3           | text=4 vec=4           | -                     
+qdrant_xlarge_bulk           True   | text=2 vec=2           | text=3 vec=2           | text=1 vec=1           | -                     

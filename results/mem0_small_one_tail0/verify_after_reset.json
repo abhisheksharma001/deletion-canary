@@ -1,0 +1,20 @@
+{
+ "phase": "verify",
+ "size": "small",
+ "variant": "one",
+ "tail": 0,
+ "n_ordinary": 20,
+ "get_DEL_returns_record": false,
+ "get_all_u_del_count": 0,
+ "get_all_u_del_has_DEL": false,
+ "search_DEL_text_returns_DEL": false,
+ "search_KEEP_text_returns_KEEP": false,
+ "get_all_u_keep_count": 0,
+ "search_NONE_returns_NONE": false,
+ "history_rows_for_DEL_memory": [],
+ "messages_via_internal_reader_u_del_count": 0,
+ "messages_via_internal_reader_u_del_has_DEL": false,
+ "tag": "after_reset",
+ "history_rows_total": 0,
+ "messages_rows_total": 0
+}

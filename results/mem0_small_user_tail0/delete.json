@@ -1,0 +1,11 @@
+{
+ "phase": "delete",
+ "size": "small",
+ "variant": "user",
+ "tail": 0,
+ "n_ordinary": 20,
+ "call": "Memory.delete_all(user_id='u_del')",
+ "result": {
+  "message": "Memories deleted successfully!"
+ }
+}

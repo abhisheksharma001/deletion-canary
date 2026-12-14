@@ -1,0 +1,636 @@
+{
+ "stage": "stage0_before_delete",
+ "roots": [
+  "/scan/qdrant-storage"
+ ],
+ "hits": [
+  {
+   "canary": "DEL",
+   "kind": "text",
+   "encoding": "utf8",
+   "file": "qdrant-storage/collections/canary/0/segments/5a10687d-665c-4ec0-b16b-596f46e739a7/payload_storage/page_0.dat",
+   "count": 1,
+   "first_offsets": [
+    426
+   ]
+  },
+  {
+   "canary": "KEEP",
+   "kind": "text",
+   "encoding": "utf8",
+   "file": "qdrant-storage/collections/canary/0/segments/5a10687d-665c-4ec0-b16b-596f46e739a7/payload_storage/page_0.dat",
+   "count": 1,
+   "first_offsets": [
+    554
+   ]
+  },
+  {
+   "canary": "DEL",
+   "kind": "vector",
+   "encoding": "f32le_full",
+   "file": "qdrant-storage/collections/canary/0/segments/5a10687d-665c-4ec0-b16b-596f46e739a7/vector_storage/vectors/chunk_0.mmap",
+   "count": 1,
+   "first_offsets": [
+    768
+   ]
+  },
+  {
+   "canary": "DEL",
+   "kind": "vector",
+   "encoding": "f32le_half",
+   "file": "qdrant-storage/collections/canary/0/segments/5a10687d-665c-4ec0-b16b-596f46e739a7/vector_storage/vectors/chunk_0.mmap",
+   "count": 1,
+   "first_offsets": [
+    768
+   ]
+  },
+  {
+   "canary": "KEEP",
+   "kind": "vector",
+   "encoding": "f32le_full",
+   "file": "qdrant-storage/collections/canary/0/segments/5a10687d-665c-4ec0-b16b-596f46e739a7/vector_storage/vectors/chunk_0.mmap",
+   "count": 1,
+   "first_offsets": [
+    1024
+   ]
+  },
+  {
+   "canary": "KEEP",
+   "kind": "vector",
+   "encoding": "f32le_half",
+   "file": "qdrant-storage/collections/canary/0/segments/5a10687d-665c-4ec0-b16b-596f46e739a7/vector_storage/vectors/chunk_0.mmap",
+   "count": 1,
+   "first_offsets": [
+    1024
+   ]
+  },
+  {
+   "canary": "DEL",
+   "kind": "text",
+   "encoding": "utf8",
+   "file": "qdrant-storage/collections/canary/0/wal/open-1",
+   "count": 1,
+   "first_offsets": [
+    3085
+   ]
+  },
+  {
+   "canary": "DEL",
+   "kind": "vector",
+   "encoding": "cbor_full",
+   "file": "qdrant-storage/collections/canary/0/wal/open-1",
+   "count": 1,
+   "first_offsets": [
+    2850
+   ]
+  },
+  {
+   "canary": "DEL",
+   "kind": "vector",
+   "encoding": "cbor_half",
+   "file": "qdrant-storage/collections/canary/0/wal/open-1",
+   "count": 1,
+   "first_offsets": [
+    2850
+   ]
+  },
+  {
+   "canary": "KEEP",
+   "kind": "text",
+   "encoding": "utf8",
+   "file": "qdrant-storage/collections/canary/0/wal/open-1",
+   "count": 1,
+   "first_offsets": [
+    3392
+   ]
+  },
+  {
+   "canary": "KEEP",
+   "kind": "vector",
+   "encoding": "cbor_full",
+   "file": "qdrant-storage/collections/canary/0/wal/open-1",
+   "count": 1,
+   "first_offsets": [
+    3157
+   ]
+  },
+  {
+   "canary": "KEEP",
+   "kind": "vector",
+   "encoding": "cbor_half",
+   "file": "qdrant-storage/collections/canary/0/wal/open-1",
+   "count": 1,
+   "first_offsets": [
+    3157
+   ]
+  }
+ ],
+ "files": [
+  {
+   "file": "qdrant-storage/raft_state.json",
+   "size": 355
+  },
+  {
+   "file": "qdrant-storage/aliases/data.json",
+   "size": 2
+  },
+  {
+   "file": "qdrant-storage/collections/canary/config.json",
+   "size": 693
+  },
+  {
+   "file": "qdrant-storage/collections/canary/shard_key_mapping.json",
+   "size": 2
+  },
+  {
+   "file": "qdrant-storage/collections/canary/version.info",
+   "size": 5
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/replica_state.json",
+   "size": 87
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/shard_config.json",
+   "size": 21
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/155f6b19-5f70-45ac-bd81-95ca2f1ea918/segment.json",
+   "size": 239
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/155f6b19-5f70-45ac-bd81-95ca2f1ea918/version.info",
+   "size": 5
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/155f6b19-5f70-45ac-bd81-95ca2f1ea918/payload_index/config.json",
+   "size": 21
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/155f6b19-5f70-45ac-bd81-95ca2f1ea918/payload_storage/bitmask.dat",
+   "size": 32768
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/155f6b19-5f70-45ac-bd81-95ca2f1ea918/payload_storage/config.json",
+   "size": 114
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/155f6b19-5f70-45ac-bd81-95ca2f1ea918/payload_storage/gaps.dat",
+   "size": 192
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/155f6b19-5f70-45ac-bd81-95ca2f1ea918/payload_storage/page_0.dat",
+   "size": 33554432
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/155f6b19-5f70-45ac-bd81-95ca2f1ea918/payload_storage/tracker.dat",
+   "size": 1048576
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/155f6b19-5f70-45ac-bd81-95ca2f1ea918/vector_storage/deleted/flags_a.dat",
+   "size": 1048576
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/155f6b19-5f70-45ac-bd81-95ca2f1ea918/vector_storage/deleted/status.dat",
+   "size": 16
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/155f6b19-5f70-45ac-bd81-95ca2f1ea918/vector_storage/vectors/chunk_0.mmap",
+   "size": 33554432
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/155f6b19-5f70-45ac-bd81-95ca2f1ea918/vector_storage/vectors/config.json",
+   "size": 66
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/155f6b19-5f70-45ac-bd81-95ca2f1ea918/vector_storage/vectors/status.dat",
+   "size": 8
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/1fc0f786-061f-44b9-a08e-3a37fd7d7526/segment.json",
+   "size": 239
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/1fc0f786-061f-44b9-a08e-3a37fd7d7526/version.info",
+   "size": 5
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/1fc0f786-061f-44b9-a08e-3a37fd7d7526/payload_index/config.json",
+   "size": 21
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/1fc0f786-061f-44b9-a08e-3a37fd7d7526/payload_storage/bitmask.dat",
+   "size": 32768
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/1fc0f786-061f-44b9-a08e-3a37fd7d7526/payload_storage/config.json",
+   "size": 114
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/1fc0f786-061f-44b9-a08e-3a37fd7d7526/payload_storage/gaps.dat",
+   "size": 192
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/1fc0f786-061f-44b9-a08e-3a37fd7d7526/payload_storage/page_0.dat",
+   "size": 33554432
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/1fc0f786-061f-44b9-a08e-3a37fd7d7526/payload_storage/tracker.dat",
+   "size": 1048576
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/1fc0f786-061f-44b9-a08e-3a37fd7d7526/vector_storage/deleted/flags_a.dat",
+   "size": 1048576
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/1fc0f786-061f-44b9-a08e-3a37fd7d7526/vector_storage/deleted/status.dat",
+   "size": 16
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/1fc0f786-061f-44b9-a08e-3a37fd7d7526/vector_storage/vectors/config.json",
+   "size": 66
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/1fc0f786-061f-44b9-a08e-3a37fd7d7526/vector_storage/vectors/status.dat",
+   "size": 8
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/5a10687d-665c-4ec0-b16b-596f46e739a7/segment.json",
+   "size": 239
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/5a10687d-665c-4ec0-b16b-596f46e739a7/version.info",
+   "size": 5
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/5a10687d-665c-4ec0-b16b-596f46e739a7/payload_index/config.json",
+   "size": 21
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/5a10687d-665c-4ec0-b16b-596f46e739a7/payload_storage/bitmask.dat",
+   "size": 32768
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/5a10687d-665c-4ec0-b16b-596f46e739a7/payload_storage/config.json",
+   "size": 114
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/5a10687d-665c-4ec0-b16b-596f46e739a7/payload_storage/gaps.dat",
+   "size": 192
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/5a10687d-665c-4ec0-b16b-596f46e739a7/payload_storage/page_0.dat",
+   "size": 33554432
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/5a10687d-665c-4ec0-b16b-596f46e739a7/payload_storage/tracker.dat",
+   "size": 1048576
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/5a10687d-665c-4ec0-b16b-596f46e739a7/vector_storage/deleted/flags_a.dat",
+   "size": 1048576
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/5a10687d-665c-4ec0-b16b-596f46e739a7/vector_storage/deleted/status.dat",
+   "size": 16
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/5a10687d-665c-4ec0-b16b-596f46e739a7/vector_storage/vectors/chunk_0.mmap",
+   "size": 33554432
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/5a10687d-665c-4ec0-b16b-596f46e739a7/vector_storage/vectors/config.json",
+   "size": 66
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/5a10687d-665c-4ec0-b16b-596f46e739a7/vector_storage/vectors/status.dat",
+   "size": 8
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/889e5407-546e-45d7-a971-19a1b228d900/segment.json",
+   "size": 239
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/889e5407-546e-45d7-a971-19a1b228d900/version.info",
+   "size": 5
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/889e5407-546e-45d7-a971-19a1b228d900/payload_index/config.json",
+   "size": 21
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/889e5407-546e-45d7-a971-19a1b228d900/payload_storage/bitmask.dat",
+   "size": 32768
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/889e5407-546e-45d7-a971-19a1b228d900/payload_storage/config.json",
+   "size": 114
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/889e5407-546e-45d7-a971-19a1b228d900/payload_storage/gaps.dat",
+   "size": 192
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/889e5407-546e-45d7-a971-19a1b228d900/payload_storage/page_0.dat",
+   "size": 33554432
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/889e5407-546e-45d7-a971-19a1b228d900/payload_storage/tracker.dat",
+   "size": 1048576
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/889e5407-546e-45d7-a971-19a1b228d900/vector_storage/deleted/flags_a.dat",
+   "size": 1048576
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/889e5407-546e-45d7-a971-19a1b228d900/vector_storage/deleted/status.dat",
+   "size": 16
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/889e5407-546e-45d7-a971-19a1b228d900/vector_storage/vectors/config.json",
+   "size": 66
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/889e5407-546e-45d7-a971-19a1b228d900/vector_storage/vectors/status.dat",
+   "size": 8
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/ac1542a8-4fd2-4307-9680-2c53f17b8f29/segment.json",
+   "size": 239
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/ac1542a8-4fd2-4307-9680-2c53f17b8f29/version.info",
+   "size": 5
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/ac1542a8-4fd2-4307-9680-2c53f17b8f29/payload_index/config.json",
+   "size": 21
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/ac1542a8-4fd2-4307-9680-2c53f17b8f29/payload_storage/bitmask.dat",
+   "size": 32768
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/ac1542a8-4fd2-4307-9680-2c53f17b8f29/payload_storage/config.json",
+   "size": 114
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/ac1542a8-4fd2-4307-9680-2c53f17b8f29/payload_storage/gaps.dat",
+   "size": 192
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/ac1542a8-4fd2-4307-9680-2c53f17b8f29/payload_storage/page_0.dat",
+   "size": 33554432
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/ac1542a8-4fd2-4307-9680-2c53f17b8f29/payload_storage/tracker.dat",
+   "size": 1048576
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/ac1542a8-4fd2-4307-9680-2c53f17b8f29/vector_storage/deleted/flags_a.dat",
+   "size": 1048576
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/ac1542a8-4fd2-4307-9680-2c53f17b8f29/vector_storage/deleted/status.dat",
+   "size": 16
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/ac1542a8-4fd2-4307-9680-2c53f17b8f29/vector_storage/vectors/config.json",
+   "size": 66
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/ac1542a8-4fd2-4307-9680-2c53f17b8f29/vector_storage/vectors/status.dat",
+   "size": 8
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/c692afa1-5499-41d9-ae34-ebd67f6a952b/segment.json",
+   "size": 239
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/c692afa1-5499-41d9-ae34-ebd67f6a952b/version.info",
+   "size": 5
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/c692afa1-5499-41d9-ae34-ebd67f6a952b/payload_index/config.json",
+   "size": 21
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/c692afa1-5499-41d9-ae34-ebd67f6a952b/payload_storage/bitmask.dat",
+   "size": 32768
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/c692afa1-5499-41d9-ae34-ebd67f6a952b/payload_storage/config.json",
+   "size": 114
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/c692afa1-5499-41d9-ae34-ebd67f6a952b/payload_storage/gaps.dat",
+   "size": 192
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/c692afa1-5499-41d9-ae34-ebd67f6a952b/payload_storage/page_0.dat",
+   "size": 33554432
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/c692afa1-5499-41d9-ae34-ebd67f6a952b/payload_storage/tracker.dat",
+   "size": 1048576
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/c692afa1-5499-41d9-ae34-ebd67f6a952b/vector_storage/deleted/flags_a.dat",
+   "size": 1048576
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/c692afa1-5499-41d9-ae34-ebd67f6a952b/vector_storage/deleted/status.dat",
+   "size": 16
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/c692afa1-5499-41d9-ae34-ebd67f6a952b/vector_storage/vectors/chunk_0.mmap",
+   "size": 33554432
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/c692afa1-5499-41d9-ae34-ebd67f6a952b/vector_storage/vectors/config.json",
+   "size": 66
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/c692afa1-5499-41d9-ae34-ebd67f6a952b/vector_storage/vectors/status.dat",
+   "size": 8
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f427d04b-a05a-43e1-a8eb-cb19bae80ecb/segment.json",
+   "size": 239
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f427d04b-a05a-43e1-a8eb-cb19bae80ecb/version.info",
+   "size": 5
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f427d04b-a05a-43e1-a8eb-cb19bae80ecb/payload_index/config.json",
+   "size": 21
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f427d04b-a05a-43e1-a8eb-cb19bae80ecb/payload_storage/bitmask.dat",
+   "size": 32768
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f427d04b-a05a-43e1-a8eb-cb19bae80ecb/payload_storage/config.json",
+   "size": 114
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f427d04b-a05a-43e1-a8eb-cb19bae80ecb/payload_storage/gaps.dat",
+   "size": 192
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f427d04b-a05a-43e1-a8eb-cb19bae80ecb/payload_storage/page_0.dat",
+   "size": 33554432
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f427d04b-a05a-43e1-a8eb-cb19bae80ecb/payload_storage/tracker.dat",
+   "size": 1048576
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f427d04b-a05a-43e1-a8eb-cb19bae80ecb/vector_storage/deleted/flags_a.dat",
+   "size": 1048576
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f427d04b-a05a-43e1-a8eb-cb19bae80ecb/vector_storage/deleted/status.dat",
+   "size": 16
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f427d04b-a05a-43e1-a8eb-cb19bae80ecb/vector_storage/vectors/config.json",
+   "size": 66
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f427d04b-a05a-43e1-a8eb-cb19bae80ecb/vector_storage/vectors/status.dat",
+   "size": 8
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f9a81d5e-706c-421a-ae94-b571b6b726e7/segment.json",
+   "size": 239
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f9a81d5e-706c-421a-ae94-b571b6b726e7/version.info",
+   "size": 5
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f9a81d5e-706c-421a-ae94-b571b6b726e7/payload_index/config.json",
+   "size": 21
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f9a81d5e-706c-421a-ae94-b571b6b726e7/payload_storage/bitmask.dat",
+   "size": 32768
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f9a81d5e-706c-421a-ae94-b571b6b726e7/payload_storage/config.json",
+   "size": 114
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f9a81d5e-706c-421a-ae94-b571b6b726e7/payload_storage/gaps.dat",
+   "size": 192
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f9a81d5e-706c-421a-ae94-b571b6b726e7/payload_storage/page_0.dat",
+   "size": 33554432
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f9a81d5e-706c-421a-ae94-b571b6b726e7/payload_storage/tracker.dat",
+   "size": 1048576
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f9a81d5e-706c-421a-ae94-b571b6b726e7/vector_storage/deleted/flags_a.dat",
+   "size": 1048576
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f9a81d5e-706c-421a-ae94-b571b6b726e7/vector_storage/deleted/status.dat",
+   "size": 16
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f9a81d5e-706c-421a-ae94-b571b6b726e7/vector_storage/vectors/config.json",
+   "size": 66
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/segments/f9a81d5e-706c-421a-ae94-b571b6b726e7/vector_storage/vectors/status.dat",
+   "size": 8
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/wal/open-1",
+   "size": 33554432
+  },
+  {
+   "file": "qdrant-storage/collections/canary/0/wal/open-2",
+   "size": 33554432
+  }
+ ],
+ "sqlite": [],
+ "errors": [],
+ "pattern_names": [
+  "DEL/text/b64_align0",
+  "DEL/text/b64_align1",
+  "DEL/text/b64_align2",
+  "DEL/text/utf16be",
+  "DEL/text/utf16le",
+  "DEL/text/utf8",
+  "DEL/vector/cbor_full",
+  "DEL/vector/cbor_half",
+  "DEL/vector/f32le_full",
+  "DEL/vector/f32le_half",
+  "DEL/vector/f64be_full",
+  "DEL/vector/f64be_half",
+  "DEL/vector/f64le_full",
+  "DEL/vector/f64le_half",
+  "DEL/vector/f64pickle_full",
+  "DEL/vector/f64pickle_half",
+  "DEL/vector/json_text",
+  "DEL/vector/json_text_compact",
+  "KEEP/text/b64_align0",
+  "KEEP/text/b64_align1",
+  "KEEP/text/b64_align2",
+  "KEEP/text/utf16be",
+  "KEEP/text/utf16le",
+  "KEEP/text/utf8",
+  "KEEP/vector/cbor_full",
+  "KEEP/vector/cbor_half",
+  "KEEP/vector/f32le_full",
+  "KEEP/vector/f32le_half",
+  "KEEP/vector/f64be_full",
+  "KEEP/vector/f64be_half",
+  "KEEP/vector/f64le_full",
+  "KEEP/vector/f64le_half",
+  "KEEP/vector/f64pickle_full",
+  "KEEP/vector/f64pickle_half",
+  "KEEP/vector/json_text",
+  "KEEP/vector/json_text_compact",
+  "NONE/text/b64_align0",
+  "NONE/text/b64_align1",
+  "NONE/text/b64_align2",
+  "NONE/text/utf16be",
+  "NONE/text/utf16le",
+  "NONE/text/utf8",
+  "NONE/vector/cbor_full",
+  "NONE/vector/cbor_half",
+  "NONE/vector/f32le_full",
+  "NONE/vector/f32le_half",
+  "NONE/vector/f64be_full",
+  "NONE/vector/f64be_half",
+  "NONE/vector/f64le_full",
+  "NONE/vector/f64le_half",
+  "NONE/vector/f64pickle_full",
+  "NONE/vector/f64pickle_half",
+  "NONE/vector/json_text",
+  "NONE/vector/json_text_compact"
+ ],
+ "totals": {
+  "DEL": {
+   "text": 2,
+   "vector": 2
+  },
+  "KEEP": {
+   "text": 2,
+   "vector": 2
+  },
+  "NONE": {
+   "text": 0,
+   "vector": 0
+  }
+ },
+ "files_scanned": 108,
+ "bytes_scanned": 453253429
+}

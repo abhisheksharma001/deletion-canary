@@ -1,0 +1,65 @@
+{
+ "phase": "verify",
+ "size": "small",
+ "variant": "one",
+ "n_ordinary": 20,
+ "points_returned_by_scroll": 25,
+ "DEL_in_scroll": true,
+ "KEEP_in_scroll": true,
+ "NONE_in_scroll": false,
+ "retrieve_DEL_id": 1,
+ "retrieve_KEEP_id": 1,
+ "search_by_DEL_vector_top5": [
+  {
+   "id": 900000001,
+   "score": 1.0,
+   "has_DEL_text": true
+  },
+  {
+   "id": 900001001,
+   "score": 0.25,
+   "has_DEL_text": false
+  },
+  {
+   "id": 11,
+   "score": 0.2188,
+   "has_DEL_text": false
+  },
+  {
+   "id": 17,
+   "score": 0.1875,
+   "has_DEL_text": false
+  },
+  {
+   "id": 0,
+   "score": 0.125,
+   "has_DEL_text": false
+  }
+ ],
+ "search_by_DEL_vector_returns_DEL": true,
+ "search_by_KEEP_vector_top1_is_KEEP": true,
+ "info": {
+  "status": "green",
+  "optimizer_status": "ok",
+  "points_count": 25,
+  "indexed_vectors_count": 0,
+  "segments_count": 8,
+  "optimizers_config": {
+   "deleted_threshold": 0.2,
+   "vacuum_min_vector_number": 1000,
+   "default_segment_number": 0,
+   "max_segment_size": null,
+   "memmap_threshold": null,
+   "indexing_threshold": 10000,
+   "flush_interval_sec": 5,
+   "max_optimization_threads": null,
+   "prevent_unoptimized": null
+  },
+  "wal_config": {
+   "wal_capacity_mb": 32,
+   "wal_segments_ahead": 0,
+   "wal_retain_closed": 1
+  }
+ },
+ "tag": "before_delete"
+}

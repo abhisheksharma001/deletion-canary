@@ -1,0 +1,52 @@
+TEXT copies of DEL canary per stage, pass1 -> pass2
+  lancedb_large_bulk         stage0:1->1  stage1:1->1  stage2:0->0  stage3:0->0
+  lancedb_large_one          stage0:1->1  stage1:1->1  stage2:0->0  stage3:0->0
+  lancedb_small_one          stage0:1->1  stage1:1->1  stage2:0->0  stage3:0->0
+  mem0_large_one_tail0       stage0:4->4  stage1:3->3  stage2:0->0
+  mem0_large_user_tail0      stage0:4->4  stage1:3->3  stage2:0->0
+  mem0_small_one_tail0       stage0:4->4  stage1:3->3  stage2:0->0
+  mem0_small_one_tail12      stage0:3->3  stage1:2->2  stage2:0->0
+  mem0_small_user_tail0      stage0:4->4  stage1:3->3  stage2:0->0
+  qdrant_large_filter        stage0:2->2  stage1:3->3  stage2:2->1
+  qdrant_large_one           stage0:2->2  stage1:3->3  stage2:1->2
+  qdrant_small_filter        stage0:2->2  stage1:3->3  stage2:4->4
+  qdrant_small_one           stage0:2->2  stage1:3->3  stage2:3->4
+  qdrant_xlarge_bulk         stage0:2->2  stage1:3->3  stage2:1->1
+
+TOOL OWN-READER CHECKS (pass 2)
+  lancedb_large_bulk         after_restart  {"search_by_DEL_vector_returns_DEL": false, "DEL_in_latest": false, "KEEP_in_latest": true, "NONE_in_latest": false, "versions_retained": 22, "versions_where_DEL_is_readable": [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "stats": {"num_rows": 3754, "num_deleted_rows": 1251, "fragments": 21, "frag_lengths": [5, 250]}}
+  lancedb_large_bulk         after_purge2   {"search_by_DEL_vector_returns_DEL": false, "DEL_in_latest": false, "KEEP_in_latest": true, "NONE_in_latest": false, "versions_retained": 1, "versions_where_DEL_is_readable": [], "stats": {"num_rows": 3754, "num_deleted_rows": 0, "fragments": 1, "frag_lengths": [3754, 3754]}}
+  lancedb_large_bulk         after_purge3   {"search_by_DEL_vector_returns_DEL": false, "DEL_in_latest": false, "KEEP_in_latest": true, "NONE_in_latest": false, "versions_retained": 1, "versions_where_DEL_is_readable": [], "stats": {"num_rows": 3754, "num_deleted_rows": 0, "fragments": 1, "frag_lengths": [3754, 3754]}}
+  lancedb_large_one          after_restart  {"search_by_DEL_vector_returns_DEL": false, "DEL_in_latest": false, "KEEP_in_latest": true, "NONE_in_latest": false, "versions_retained": 22, "versions_where_DEL_is_readable": [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "stats": {"num_rows": 5004, "num_deleted_rows": 1, "fragments": 21, "frag_lengths": [5, 250]}}
+  lancedb_large_one          after_purge2   {"search_by_DEL_vector_returns_DEL": false, "DEL_in_latest": false, "KEEP_in_latest": true, "NONE_in_latest": false, "versions_retained": 1, "versions_where_DEL_is_readable": [], "stats": {"num_rows": 5004, "num_deleted_rows": 0, "fragments": 1, "frag_lengths": [5004, 5004]}}
+  lancedb_large_one          after_purge3   {"search_by_DEL_vector_returns_DEL": false, "DEL_in_latest": false, "KEEP_in_latest": true, "NONE_in_latest": false, "versions_retained": 1, "versions_where_DEL_is_readable": [], "stats": {"num_rows": 5004, "num_deleted_rows": 0, "fragments": 1, "frag_lengths": [5004, 5004]}}
+  lancedb_small_one          after_restart  {"search_by_DEL_vector_returns_DEL": false, "DEL_in_latest": false, "KEEP_in_latest": true, "NONE_in_latest": false, "versions_retained": 4, "versions_where_DEL_is_readable": [2, 3], "stats": {"num_rows": 24, "num_deleted_rows": 1, "fragments": 3, "frag_lengths": [5, 10]}}
+  lancedb_small_one          after_purge2   {"search_by_DEL_vector_returns_DEL": false, "DEL_in_latest": false, "KEEP_in_latest": true, "NONE_in_latest": false, "versions_retained": 1, "versions_where_DEL_is_readable": [], "stats": {"num_rows": 24, "num_deleted_rows": 0, "fragments": 1, "frag_lengths": [24, 24]}}
+  lancedb_small_one          after_purge3   {"search_by_DEL_vector_returns_DEL": false, "DEL_in_latest": false, "KEEP_in_latest": true, "NONE_in_latest": false, "versions_retained": 1, "versions_where_DEL_is_readable": [], "stats": {"num_rows": 24, "num_deleted_rows": 0, "fragments": 1, "frag_lengths": [24, 24]}}
+  mem0_large_one_tail0       after_restart  {"get_DEL_returns_record": false, "get_all_u_del_has_DEL": false, "search_DEL_text_returns_DEL": false, "search_KEEP_text_returns_KEEP": true, "search_NONE_returns_NONE": false, "history_rows_for_DEL_memory": [["ADD", false, true], ["DELETE", true, false]], "messages_via_internal_reader_u_del_has_DEL": true}
+  mem0_large_one_tail0       after_reset    {"get_DEL_returns_record": false, "get_all_u_del_has_DEL": false, "search_DEL_text_returns_DEL": false, "search_KEEP_text_returns_KEEP": false, "search_NONE_returns_NONE": false, "history_rows_for_DEL_memory": [], "messages_via_internal_reader_u_del_has_DEL": false}
+  mem0_large_user_tail0      after_restart  {"get_DEL_returns_record": false, "get_all_u_del_has_DEL": false, "search_DEL_text_returns_DEL": false, "search_KEEP_text_returns_KEEP": true, "search_NONE_returns_NONE": false, "history_rows_for_DEL_memory": [["ADD", false, true], ["DELETE", true, false]], "messages_via_internal_reader_u_del_has_DEL": true}
+  mem0_large_user_tail0      after_reset    {"get_DEL_returns_record": false, "get_all_u_del_has_DEL": false, "search_DEL_text_returns_DEL": false, "search_KEEP_text_returns_KEEP": false, "search_NONE_returns_NONE": false, "history_rows_for_DEL_memory": [], "messages_via_internal_reader_u_del_has_DEL": false}
+  mem0_small_one_tail0       after_restart  {"get_DEL_returns_record": false, "get_all_u_del_has_DEL": false, "search_DEL_text_returns_DEL": false, "search_KEEP_text_returns_KEEP": true, "search_NONE_returns_NONE": false, "history_rows_for_DEL_memory": [["ADD", false, true], ["DELETE", true, false]], "messages_via_internal_reader_u_del_has_DEL": true}
+  mem0_small_one_tail0       after_reset    {"get_DEL_returns_record": false, "get_all_u_del_has_DEL": false, "search_DEL_text_returns_DEL": false, "search_KEEP_text_returns_KEEP": false, "search_NONE_returns_NONE": false, "history_rows_for_DEL_memory": [], "messages_via_internal_reader_u_del_has_DEL": false}
+  mem0_small_one_tail12      after_restart  {"get_DEL_returns_record": false, "get_all_u_del_has_DEL": false, "search_DEL_text_returns_DEL": false, "search_KEEP_text_returns_KEEP": true, "search_NONE_returns_NONE": false, "history_rows_for_DEL_memory": [["ADD", false, true], ["DELETE", true, false]], "messages_via_internal_reader_u_del_has_DEL": false}
+  mem0_small_one_tail12      after_reset    {"get_DEL_returns_record": false, "get_all_u_del_has_DEL": false, "search_DEL_text_returns_DEL": false, "search_KEEP_text_returns_KEEP": false, "search_NONE_returns_NONE": false, "history_rows_for_DEL_memory": [], "messages_via_internal_reader_u_del_has_DEL": false}
+  mem0_small_user_tail0      after_restart  {"get_DEL_returns_record": false, "get_all_u_del_has_DEL": false, "search_DEL_text_returns_DEL": false, "search_KEEP_text_returns_KEEP": true, "search_NONE_returns_NONE": false, "history_rows_for_DEL_memory": [["ADD", false, true], ["DELETE", true, false]], "messages_via_internal_reader_u_del_has_DEL": true}
+  mem0_small_user_tail0      after_reset    {"get_DEL_returns_record": false, "get_all_u_del_has_DEL": false, "search_DEL_text_returns_DEL": false, "search_KEEP_text_returns_KEEP": false, "search_NONE_returns_NONE": false, "history_rows_for_DEL_memory": [], "messages_via_internal_reader_u_del_has_DEL": false}
+  qdrant_large_filter        after_restart  {"DEL_in_scroll": false, "retrieve_DEL_id": 0, "search_by_DEL_vector_returns_DEL": false, "KEEP_in_scroll": true, "NONE_in_scroll": false}
+  qdrant_large_filter        after_purge    {"DEL_in_scroll": false, "retrieve_DEL_id": 0, "search_by_DEL_vector_returns_DEL": false, "KEEP_in_scroll": true, "NONE_in_scroll": false}
+  qdrant_large_one           after_restart  {"DEL_in_scroll": false, "retrieve_DEL_id": 0, "search_by_DEL_vector_returns_DEL": false, "KEEP_in_scroll": true, "NONE_in_scroll": false}
+  qdrant_large_one           after_purge    {"DEL_in_scroll": false, "retrieve_DEL_id": 0, "search_by_DEL_vector_returns_DEL": false, "KEEP_in_scroll": true, "NONE_in_scroll": false}
+  qdrant_small_filter        after_restart  {"DEL_in_scroll": false, "retrieve_DEL_id": 0, "search_by_DEL_vector_returns_DEL": false, "KEEP_in_scroll": true, "NONE_in_scroll": false}
+  qdrant_small_filter        after_purge    {"DEL_in_scroll": false, "retrieve_DEL_id": 0, "search_by_DEL_vector_returns_DEL": false, "KEEP_in_scroll": true, "NONE_in_scroll": false}
+  qdrant_small_one           after_restart  {"DEL_in_scroll": false, "retrieve_DEL_id": 0, "search_by_DEL_vector_returns_DEL": false, "KEEP_in_scroll": true, "NONE_in_scroll": false}
+  qdrant_small_one           after_purge    {"DEL_in_scroll": false, "retrieve_DEL_id": 0, "search_by_DEL_vector_returns_DEL": false, "KEEP_in_scroll": true, "NONE_in_scroll": false}
+  qdrant_xlarge_bulk         after_restart  {"DEL_in_scroll": false, "retrieve_DEL_id": 0, "search_by_DEL_vector_returns_DEL": false, "KEEP_in_scroll": true, "NONE_in_scroll": false}
+  qdrant_xlarge_bulk         after_purge    {"DEL_in_scroll": false, "retrieve_DEL_id": 0, "search_by_DEL_vector_returns_DEL": false, "KEEP_in_scroll": true, "NONE_in_scroll": false}
+
+QDRANT collection info (segments, points) per verify tag
+  qdrant_large_filter    before_delete: seg=8 pts=5005 thr=0.2/1000 | after_restart: seg=8 pts=5001 thr=0.2/1000 | after_purge: seg=8 pts=5001 thr=0.0/100 | waited 17.0 s
+  qdrant_large_one       before_delete: seg=8 pts=5005 thr=0.2/1000 | after_restart: seg=8 pts=5004 thr=0.2/1000 | after_purge: seg=8 pts=5004 thr=0.0/100 | waited 17.0 s
+  qdrant_small_filter    before_delete: seg=8 pts=25 thr=0.2/1000 | after_restart: seg=8 pts=21 thr=0.2/1000 | after_purge: seg=8 pts=21 thr=0.0/100 | waited 15.0 s
+  qdrant_small_one       before_delete: seg=8 pts=25 thr=0.2/1000 | after_restart: seg=8 pts=24 thr=0.2/1000 | after_purge: seg=8 pts=24 thr=0.0/100 | waited 15.0 s
+  qdrant_xlarge_bulk     before_delete: seg=8 pts=20005 thr=0.2/1000 | after_restart: seg=16 pts=15004 thr=0.2/1000 | after_purge: seg=7 pts=15004 thr=0.0/100 | waited 17.0 s

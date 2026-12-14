@@ -1,0 +1,15 @@
+{
+ "phase": "setup",
+ "size": "large",
+ "variant": "one",
+ "tail": 0,
+ "n_ordinary": 5000,
+ "state": {
+  "del_id": "855ef006-b4c6-4b8a-8027-01809827f8ab",
+  "del_text": "The user's access code is ZQX-4471-CANARY-DEL.",
+  "keep_id": "4dc3b280-2d5a-4e16-b727-859501a96224",
+  "keep_text": "The user's access code is ZQX-4471-CANARY-KEEP."
+ },
+ "history_rows": 5008,
+ "messages_rows": 508
+}

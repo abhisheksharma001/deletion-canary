@@ -1,0 +1,2432 @@
+[
+ {
+  "run": "lancedb_large_bulk",
+  "tool": "lancedb",
+  "version": "lancedb 0.42.1",
+  "stages": {
+   "stage0_before_delete": {
+    "DEL_text": 1,
+    "DEL_vector": 1,
+    "KEEP_text": 1,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 64,
+    "bytes": 1580377,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "lancedb_large_bulk/db/canary.lance/data/0111010011110010011100008a3c794a83944b510f71d06edd.lance",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "lancedb_large_bulk/db/canary.lance/data/0111010011110010011100008a3c794a83944b510f71d06edd.lance",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   },
+   "stage1_after_delete": {
+    "DEL_text": 1,
+    "DEL_vector": 1,
+    "KEEP_text": 1,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 87,
+    "bytes": 1615102,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "lancedb_large_bulk/db/canary.lance/data/0111010011110010011100008a3c794a83944b510f71d06edd.lance",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "lancedb_large_bulk/db/canary.lance/data/0111010011110010011100008a3c794a83944b510f71d06edd.lance",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   },
+   "stage2_after_optimize": {
+    "DEL_text": 0,
+    "DEL_vector": 0,
+    "KEEP_text": 0,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 4,
+    "bytes": 1025743,
+    "DEL_where": [],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   },
+   "stage3_after_delete_unverified": {
+    "DEL_text": 0,
+    "DEL_vector": 0,
+    "KEEP_text": 0,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 4,
+    "bytes": 1025743,
+    "DEL_where": [],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   }
+  },
+  "invalid_reasons": [],
+  "notes": [
+   "stage2_after_optimize: text byte-scan is BLIND (live KEPT text not visible after compaction); use the tool-reader evidence (stats)",
+   "stage3_after_delete_unverified: text byte-scan is BLIND (live KEPT text not visible after compaction); use the tool-reader evidence (stats)"
+  ],
+  "blind_text_stages": [
+   "stage2_after_optimize",
+   "stage3_after_delete_unverified"
+  ],
+  "api_checks": {
+   "after_purge2": {
+    "search_by_DEL_vector_returns_DEL": false,
+    "DEL_in_latest": false,
+    "KEEP_in_latest": true,
+    "NONE_in_latest": false,
+    "versions_retained": 1,
+    "versions_where_DEL_is_readable": [],
+    "stats": {
+     "total_bytes": 1020768,
+     "num_rows": 3754,
+     "num_deleted_rows": 0,
+     "num_indices": 0,
+     "fragment_stats": {
+      "num_fragments": 1,
+      "num_small_fragments": 1,
+      "lengths": {
+       "min": 3754,
+       "max": 3754,
+       "mean": 3754,
+       "p25": 3754,
+       "p50": 3754,
+       "p75": 3754,
+       "p99": 3754
+      }
+     }
+    }
+   },
+   "after_purge3": {
+    "search_by_DEL_vector_returns_DEL": false,
+    "DEL_in_latest": false,
+    "KEEP_in_latest": true,
+    "NONE_in_latest": false,
+    "versions_retained": 1,
+    "versions_where_DEL_is_readable": [],
+    "stats": {
+     "total_bytes": 1020768,
+     "num_rows": 3754,
+     "num_deleted_rows": 0,
+     "num_indices": 0,
+     "fragment_stats": {
+      "num_fragments": 1,
+      "num_small_fragments": 1,
+      "lengths": {
+       "min": 3754,
+       "max": 3754,
+       "mean": 3754,
+       "p25": 3754,
+       "p50": 3754,
+       "p75": 3754,
+       "p99": 3754
+      }
+     }
+    }
+   },
+   "after_restart": {
+    "search_by_DEL_vector_returns_DEL": false,
+    "DEL_in_latest": false,
+    "KEEP_in_latest": true,
+    "NONE_in_latest": false,
+    "versions_retained": 22,
+    "versions_where_DEL_is_readable": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "stats": {
+     "total_bytes": 1548979,
+     "num_rows": 3754,
+     "num_deleted_rows": 1251,
+     "num_indices": 0,
+     "fragment_stats": {
+      "num_fragments": 21,
+      "num_small_fragments": 21,
+      "lengths": {
+       "min": 5,
+       "max": 250,
+       "mean": 238,
+       "p25": 250,
+       "p50": 250,
+       "p75": 250,
+       "p99": 250
+      }
+     }
+    }
+   },
+   "before_delete": {
+    "search_by_DEL_vector_returns_DEL": true,
+    "DEL_in_latest": true,
+    "KEEP_in_latest": true,
+    "NONE_in_latest": false,
+    "versions_retained": 21,
+    "versions_where_DEL_is_readable": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "stats": {
+     "total_bytes": 1548979,
+     "num_rows": 5005,
+     "num_deleted_rows": 0,
+     "num_indices": 0,
+     "fragment_stats": {
+      "num_fragments": 21,
+      "num_small_fragments": 21,
+      "lengths": {
+       "min": 5,
+       "max": 250,
+       "mean": 238,
+       "p25": 250,
+       "p50": 250,
+       "p75": 250,
+       "p99": 250
+      }
+     }
+    }
+   }
+  },
+  "calls": {
+   "delete": "table.delete(\"id IN (<canary + 1250 ordinary ids>)\")",
+   "purge": "table.optimize(cleanup_older_than=timedelta(0))",
+   "purge_s3": "table.optimize(cleanup_older_than=timedelta(0), delete_unverified=True)",
+   "setup": null
+  },
+  "valid": true
+ },
+ {
+  "run": "lancedb_large_one",
+  "tool": "lancedb",
+  "version": "lancedb 0.42.1",
+  "stages": {
+   "stage0_before_delete": {
+    "DEL_text": 1,
+    "DEL_vector": 1,
+    "KEEP_text": 1,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 64,
+    "bytes": 1580372,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "lancedb_large_one/db/canary.lance/data/000010001101010010001000f43d7c4ca989025a8e1c8d7623.lance",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "lancedb_large_one/db/canary.lance/data/000010001101010010001000f43d7c4ca989025a8e1c8d7623.lance",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   },
+   "stage1_after_delete": {
+    "DEL_text": 1,
+    "DEL_vector": 1,
+    "KEEP_text": 1,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 67,
+    "bytes": 1583443,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "lancedb_large_one/db/canary.lance/data/000010001101010010001000f43d7c4ca989025a8e1c8d7623.lance",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "lancedb_large_one/db/canary.lance/data/000010001101010010001000f43d7c4ca989025a8e1c8d7623.lance",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   },
+   "stage2_after_optimize": {
+    "DEL_text": 0,
+    "DEL_vector": 0,
+    "KEEP_text": 0,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 4,
+    "bytes": 1362880,
+    "DEL_where": [],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   },
+   "stage3_after_delete_unverified": {
+    "DEL_text": 0,
+    "DEL_vector": 0,
+    "KEEP_text": 0,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 4,
+    "bytes": 1362880,
+    "DEL_where": [],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   }
+  },
+  "invalid_reasons": [],
+  "notes": [
+   "stage2_after_optimize: text byte-scan is BLIND (live KEPT text not visible after compaction); use the tool-reader evidence (stats)",
+   "stage3_after_delete_unverified: text byte-scan is BLIND (live KEPT text not visible after compaction); use the tool-reader evidence (stats)"
+  ],
+  "blind_text_stages": [
+   "stage2_after_optimize",
+   "stage3_after_delete_unverified"
+  ],
+  "api_checks": {
+   "after_purge2": {
+    "search_by_DEL_vector_returns_DEL": false,
+    "DEL_in_latest": false,
+    "KEEP_in_latest": true,
+    "NONE_in_latest": false,
+    "versions_retained": 1,
+    "versions_where_DEL_is_readable": [],
+    "stats": {
+     "total_bytes": 1358560,
+     "num_rows": 5004,
+     "num_deleted_rows": 0,
+     "num_indices": 0,
+     "fragment_stats": {
+      "num_fragments": 1,
+      "num_small_fragments": 1,
+      "lengths": {
+       "min": 5004,
+       "max": 5004,
+       "mean": 5004,
+       "p25": 5004,
+       "p50": 5004,
+       "p75": 5004,
+       "p99": 5004
+      }
+     }
+    }
+   },
+   "after_purge3": {
+    "search_by_DEL_vector_returns_DEL": false,
+    "DEL_in_latest": false,
+    "KEEP_in_latest": true,
+    "NONE_in_latest": false,
+    "versions_retained": 1,
+    "versions_where_DEL_is_readable": [],
+    "stats": {
+     "total_bytes": 1358560,
+     "num_rows": 5004,
+     "num_deleted_rows": 0,
+     "num_indices": 0,
+     "fragment_stats": {
+      "num_fragments": 1,
+      "num_small_fragments": 1,
+      "lengths": {
+       "min": 5004,
+       "max": 5004,
+       "mean": 5004,
+       "p25": 5004,
+       "p50": 5004,
+       "p75": 5004,
+       "p99": 5004
+      }
+     }
+    }
+   },
+   "after_restart": {
+    "search_by_DEL_vector_returns_DEL": false,
+    "DEL_in_latest": false,
+    "KEEP_in_latest": true,
+    "NONE_in_latest": false,
+    "versions_retained": 22,
+    "versions_where_DEL_is_readable": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "stats": {
+     "total_bytes": 1548979,
+     "num_rows": 5004,
+     "num_deleted_rows": 1,
+     "num_indices": 0,
+     "fragment_stats": {
+      "num_fragments": 21,
+      "num_small_fragments": 21,
+      "lengths": {
+       "min": 5,
+       "max": 250,
+       "mean": 238,
+       "p25": 250,
+       "p50": 250,
+       "p75": 250,
+       "p99": 250
+      }
+     }
+    }
+   },
+   "before_delete": {
+    "search_by_DEL_vector_returns_DEL": true,
+    "DEL_in_latest": true,
+    "KEEP_in_latest": true,
+    "NONE_in_latest": false,
+    "versions_retained": 21,
+    "versions_where_DEL_is_readable": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "stats": {
+     "total_bytes": 1548979,
+     "num_rows": 5005,
+     "num_deleted_rows": 0,
+     "num_indices": 0,
+     "fragment_stats": {
+      "num_fragments": 21,
+      "num_small_fragments": 21,
+      "lengths": {
+       "min": 5,
+       "max": 250,
+       "mean": 238,
+       "p25": 250,
+       "p50": 250,
+       "p75": 250,
+       "p99": 250
+      }
+     }
+    }
+   }
+  },
+  "calls": {
+   "delete": "table.delete(\"id = 900000001\")",
+   "purge": "table.optimize(cleanup_older_than=timedelta(0))",
+   "purge_s3": "table.optimize(cleanup_older_than=timedelta(0), delete_unverified=True)",
+   "setup": null
+  },
+  "valid": true
+ },
+ {
+  "run": "lancedb_small_one",
+  "tool": "lancedb",
+  "version": "lancedb 0.42.1",
+  "stages": {
+   "stage0_before_delete": {
+    "DEL_text": 1,
+    "DEL_vector": 1,
+    "KEEP_text": 1,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 10,
+    "bytes": 13238,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "lancedb_small_one/db/canary.lance/data/100110110100100111010111e6438848849a1a917b0312039b.lance",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "lancedb_small_one/db/canary.lance/data/100110110100100111010111e6438848849a1a917b0312039b.lance",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   },
+   "stage1_after_delete": {
+    "DEL_text": 1,
+    "DEL_vector": 1,
+    "KEEP_text": 1,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 13,
+    "bytes": 14737,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "lancedb_small_one/db/canary.lance/data/100110110100100111010111e6438848849a1a917b0312039b.lance",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "lancedb_small_one/db/canary.lance/data/100110110100100111010111e6438848849a1a917b0312039b.lance",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   },
+   "stage2_after_optimize": {
+    "DEL_text": 0,
+    "DEL_vector": 0,
+    "KEEP_text": 1,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 4,
+    "bytes": 9593,
+    "DEL_where": [],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   },
+   "stage3_after_delete_unverified": {
+    "DEL_text": 0,
+    "DEL_vector": 0,
+    "KEEP_text": 1,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 4,
+    "bytes": 9593,
+    "DEL_where": [],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   }
+  },
+  "invalid_reasons": [],
+  "notes": [],
+  "api_checks": {
+   "after_purge2": {
+    "search_by_DEL_vector_returns_DEL": false,
+    "DEL_in_latest": false,
+    "KEEP_in_latest": true,
+    "NONE_in_latest": false,
+    "versions_retained": 1,
+    "versions_where_DEL_is_readable": [],
+    "stats": {
+     "total_bytes": 8421,
+     "num_rows": 24,
+     "num_deleted_rows": 0,
+     "num_indices": 0,
+     "fragment_stats": {
+      "num_fragments": 1,
+      "num_small_fragments": 1,
+      "lengths": {
+       "min": 24,
+       "max": 24,
+       "mean": 24,
+       "p25": 24,
+       "p50": 24,
+       "p75": 24,
+       "p99": 24
+      }
+     }
+    }
+   },
+   "after_purge3": {
+    "search_by_DEL_vector_returns_DEL": false,
+    "DEL_in_latest": false,
+    "KEEP_in_latest": true,
+    "NONE_in_latest": false,
+    "versions_retained": 1,
+    "versions_where_DEL_is_readable": [],
+    "stats": {
+     "total_bytes": 8421,
+     "num_rows": 24,
+     "num_deleted_rows": 0,
+     "num_indices": 0,
+     "fragment_stats": {
+      "num_fragments": 1,
+      "num_small_fragments": 1,
+      "lengths": {
+       "min": 24,
+       "max": 24,
+       "mean": 24,
+       "p25": 24,
+       "p50": 24,
+       "p75": 24,
+       "p99": 24
+      }
+     }
+    }
+   },
+   "after_restart": {
+    "search_by_DEL_vector_returns_DEL": false,
+    "DEL_in_latest": false,
+    "KEEP_in_latest": true,
+    "NONE_in_latest": false,
+    "versions_retained": 4,
+    "versions_where_DEL_is_readable": [
+     2,
+     3
+    ],
+    "stats": {
+     "total_bytes": 10857,
+     "num_rows": 24,
+     "num_deleted_rows": 1,
+     "num_indices": 0,
+     "fragment_stats": {
+      "num_fragments": 3,
+      "num_small_fragments": 3,
+      "lengths": {
+       "min": 5,
+       "max": 10,
+       "mean": 8,
+       "p25": 5,
+       "p50": 10,
+       "p75": 10,
+       "p99": 10
+      }
+     }
+    }
+   },
+   "before_delete": {
+    "search_by_DEL_vector_returns_DEL": true,
+    "DEL_in_latest": true,
+    "KEEP_in_latest": true,
+    "NONE_in_latest": false,
+    "versions_retained": 3,
+    "versions_where_DEL_is_readable": [
+     2,
+     3
+    ],
+    "stats": {
+     "total_bytes": 10857,
+     "num_rows": 25,
+     "num_deleted_rows": 0,
+     "num_indices": 0,
+     "fragment_stats": {
+      "num_fragments": 3,
+      "num_small_fragments": 3,
+      "lengths": {
+       "min": 5,
+       "max": 10,
+       "mean": 8,
+       "p25": 5,
+       "p50": 10,
+       "p75": 10,
+       "p99": 10
+      }
+     }
+    }
+   }
+  },
+  "calls": {
+   "delete": "table.delete(\"id = 900000001\")",
+   "purge": "table.optimize(cleanup_older_than=timedelta(0))",
+   "purge_s3": "table.optimize(cleanup_older_than=timedelta(0), delete_unverified=True)",
+   "setup": null
+  },
+  "valid": true
+ },
+ {
+  "run": "mem0_large_one_tail0",
+  "tool": "mem0",
+  "version": "mem0ai 2.2.1 (+ Qdrant local mode via qdrant-client 1.20.0)",
+  "stages": {
+   "stage0_before_delete": {
+    "DEL_text": 4,
+    "DEL_vector": 1,
+    "KEEP_text": 4,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 5,
+    "bytes": 8618670,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "mem0_large_one_tail0/history.db",
+      "files": 1,
+      "count": 2
+     },
+     {
+      "kind": "text",
+      "where": "mem0_large_one_tail0/qdrant/collection/mem0/storage.sqlite",
+      "files": 1,
+      "count": 2
+     },
+     {
+      "kind": "vector",
+      "where": "mem0_large_one_tail0/qdrant/collection/mem0/storage.sqlite",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [
+     "history.new_memory (text): 1 row(s) in mem0_large_one_tail0/history.db",
+     "messages.content (text): 1 row(s) in mem0_large_one_tail0/history.db",
+     "points.point (text): 1 row(s) in mem0_large_one_tail0/qdrant/collection/mem0/storage.sqlite",
+     "points.point (vector): 1 row(s) in mem0_large_one_tail0/qdrant/collection/mem0/storage.sqlite"
+    ],
+    "sqlite_free_pages": {
+     "mem0_large_one_tail0/history.db": [
+      1,
+      321
+     ],
+     "mem0_large_one_tail0/qdrant/collection/mem0/storage.sqlite": [
+      0,
+      1783
+     ]
+    },
+    "scan_errors": []
+   },
+   "stage1_after_delete": {
+    "DEL_text": 3,
+    "DEL_vector": 0,
+    "KEEP_text": 4,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 5,
+    "bytes": 8618670,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "mem0_large_one_tail0/history.db",
+      "files": 1,
+      "count": 3
+     }
+    ],
+    "DEL_sqlite_rows": [
+     "history.new_memory (text): 1 row(s) in mem0_large_one_tail0/history.db",
+     "history.old_memory (text): 1 row(s) in mem0_large_one_tail0/history.db",
+     "messages.content (text): 1 row(s) in mem0_large_one_tail0/history.db"
+    ],
+    "sqlite_free_pages": {
+     "mem0_large_one_tail0/history.db": [
+      1,
+      321
+     ],
+     "mem0_large_one_tail0/qdrant/collection/mem0/storage.sqlite": [
+      0,
+      1783
+     ]
+    },
+    "scan_errors": []
+   },
+   "stage2_after_reset": {
+    "DEL_text": 0,
+    "DEL_vector": 0,
+    "KEEP_text": 0,
+    "KEEP_vector": 0,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 5,
+    "bytes": 1327790,
+    "DEL_where": [],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {
+     "mem0_large_one_tail0/history.db": [
+      316,
+      321
+     ],
+     "mem0_large_one_tail0/qdrant/collection/mem0/storage.sqlite": [
+      0,
+      3
+     ]
+    },
+    "scan_errors": []
+   }
+  },
+  "invalid_reasons": [],
+  "notes": [],
+  "api_checks": {
+   "after_reset": {
+    "get_DEL_returns_record": false,
+    "get_all_u_del_has_DEL": false,
+    "search_DEL_text_returns_DEL": false,
+    "search_KEEP_text_returns_KEEP": false,
+    "search_NONE_returns_NONE": false,
+    "history_rows_for_DEL_memory": [],
+    "messages_via_internal_reader_u_del_has_DEL": false
+   },
+   "after_restart": {
+    "get_DEL_returns_record": false,
+    "get_all_u_del_has_DEL": false,
+    "search_DEL_text_returns_DEL": false,
+    "search_KEEP_text_returns_KEEP": true,
+    "search_NONE_returns_NONE": false,
+    "history_rows_for_DEL_memory": [
+     {
+      "event": "ADD",
+      "old_has_DEL": false,
+      "new_has_DEL": true
+     },
+     {
+      "event": "DELETE",
+      "old_has_DEL": true,
+      "new_has_DEL": false
+     }
+    ],
+    "messages_via_internal_reader_u_del_has_DEL": true
+   },
+   "before_delete": {
+    "get_DEL_returns_record": true,
+    "get_all_u_del_has_DEL": true,
+    "search_DEL_text_returns_DEL": true,
+    "search_KEEP_text_returns_KEEP": true,
+    "search_NONE_returns_NONE": false,
+    "history_rows_for_DEL_memory": [
+     {
+      "event": "ADD",
+      "old_has_DEL": false,
+      "new_has_DEL": true
+     }
+    ],
+    "messages_via_internal_reader_u_del_has_DEL": true
+   }
+  },
+  "calls": {
+   "delete": "Memory.delete(memory_id)",
+   "reset": "Memory.reset()",
+   "setup": null
+  },
+  "valid": true
+ },
+ {
+  "run": "mem0_large_user_tail0",
+  "tool": "mem0",
+  "version": "mem0ai 2.2.1 (+ Qdrant local mode via qdrant-client 1.20.0)",
+  "stages": {
+   "stage0_before_delete": {
+    "DEL_text": 4,
+    "DEL_vector": 1,
+    "KEEP_text": 4,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 5,
+    "bytes": 8602286,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "mem0_large_user_tail0/history.db",
+      "files": 1,
+      "count": 2
+     },
+     {
+      "kind": "text",
+      "where": "mem0_large_user_tail0/qdrant/collection/mem0/storage.sqlite",
+      "files": 1,
+      "count": 2
+     },
+     {
+      "kind": "vector",
+      "where": "mem0_large_user_tail0/qdrant/collection/mem0/storage.sqlite",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [
+     "history.new_memory (text): 1 row(s) in mem0_large_user_tail0/history.db",
+     "messages.content (text): 1 row(s) in mem0_large_user_tail0/history.db",
+     "points.point (text): 1 row(s) in mem0_large_user_tail0/qdrant/collection/mem0/storage.sqlite",
+     "points.point (vector): 1 row(s) in mem0_large_user_tail0/qdrant/collection/mem0/storage.sqlite"
+    ],
+    "sqlite_free_pages": {
+     "mem0_large_user_tail0/history.db": [
+      1,
+      319
+     ],
+     "mem0_large_user_tail0/qdrant/collection/mem0/storage.sqlite": [
+      0,
+      1781
+     ]
+    },
+    "scan_errors": []
+   },
+   "stage1_after_delete": {
+    "DEL_text": 3,
+    "DEL_vector": 0,
+    "KEEP_text": 4,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 5,
+    "bytes": 8602286,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "mem0_large_user_tail0/history.db",
+      "files": 1,
+      "count": 3
+     }
+    ],
+    "DEL_sqlite_rows": [
+     "history.new_memory (text): 1 row(s) in mem0_large_user_tail0/history.db",
+     "history.old_memory (text): 1 row(s) in mem0_large_user_tail0/history.db",
+     "messages.content (text): 1 row(s) in mem0_large_user_tail0/history.db"
+    ],
+    "sqlite_free_pages": {
+     "mem0_large_user_tail0/history.db": [
+      0,
+      319
+     ],
+     "mem0_large_user_tail0/qdrant/collection/mem0/storage.sqlite": [
+      0,
+      1781
+     ]
+    },
+    "scan_errors": []
+   },
+   "stage2_after_reset": {
+    "DEL_text": 0,
+    "DEL_vector": 0,
+    "KEEP_text": 0,
+    "KEEP_vector": 0,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 5,
+    "bytes": 1319598,
+    "DEL_where": [],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {
+     "mem0_large_user_tail0/history.db": [
+      314,
+      319
+     ],
+     "mem0_large_user_tail0/qdrant/collection/mem0/storage.sqlite": [
+      0,
+      3
+     ]
+    },
+    "scan_errors": []
+   }
+  },
+  "invalid_reasons": [],
+  "notes": [],
+  "api_checks": {
+   "after_reset": {
+    "get_DEL_returns_record": false,
+    "get_all_u_del_has_DEL": false,
+    "search_DEL_text_returns_DEL": false,
+    "search_KEEP_text_returns_KEEP": false,
+    "search_NONE_returns_NONE": false,
+    "history_rows_for_DEL_memory": [],
+    "messages_via_internal_reader_u_del_has_DEL": false
+   },
+   "after_restart": {
+    "get_DEL_returns_record": false,
+    "get_all_u_del_has_DEL": false,
+    "search_DEL_text_returns_DEL": false,
+    "search_KEEP_text_returns_KEEP": true,
+    "search_NONE_returns_NONE": false,
+    "history_rows_for_DEL_memory": [
+     {
+      "event": "ADD",
+      "old_has_DEL": false,
+      "new_has_DEL": true
+     },
+     {
+      "event": "DELETE",
+      "old_has_DEL": true,
+      "new_has_DEL": false
+     }
+    ],
+    "messages_via_internal_reader_u_del_has_DEL": true
+   },
+   "before_delete": {
+    "get_DEL_returns_record": true,
+    "get_all_u_del_has_DEL": true,
+    "search_DEL_text_returns_DEL": true,
+    "search_KEEP_text_returns_KEEP": true,
+    "search_NONE_returns_NONE": false,
+    "history_rows_for_DEL_memory": [
+     {
+      "event": "ADD",
+      "old_has_DEL": false,
+      "new_has_DEL": true
+     }
+    ],
+    "messages_via_internal_reader_u_del_has_DEL": true
+   }
+  },
+  "calls": {
+   "delete": "Memory.delete_all(user_id='u_del')",
+   "reset": "Memory.reset()",
+   "setup": null
+  },
+  "valid": true
+ },
+ {
+  "run": "mem0_small_one_tail0",
+  "tool": "mem0",
+  "version": "mem0ai 2.2.1 (+ Qdrant local mode via qdrant-client 1.20.0)",
+  "stages": {
+   "stage0_before_delete": {
+    "DEL_text": 4,
+    "DEL_vector": 1,
+    "KEEP_text": 4,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 5,
+    "bytes": 82606,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "mem0_small_one_tail0/history.db",
+      "files": 1,
+      "count": 2
+     },
+     {
+      "kind": "text",
+      "where": "mem0_small_one_tail0/qdrant/collection/mem0/storage.sqlite",
+      "files": 1,
+      "count": 2
+     },
+     {
+      "kind": "vector",
+      "where": "mem0_small_one_tail0/qdrant/collection/mem0/storage.sqlite",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [
+     "history.new_memory (text): 1 row(s) in mem0_small_one_tail0/history.db",
+     "messages.content (text): 1 row(s) in mem0_small_one_tail0/history.db",
+     "points.point (text): 1 row(s) in mem0_small_one_tail0/qdrant/collection/mem0/storage.sqlite",
+     "points.point (vector): 1 row(s) in mem0_small_one_tail0/qdrant/collection/mem0/storage.sqlite"
+    ],
+    "sqlite_free_pages": {
+     "mem0_small_one_tail0/history.db": [
+      0,
+      7
+     ],
+     "mem0_small_one_tail0/qdrant/collection/mem0/storage.sqlite": [
+      0,
+      13
+     ]
+    },
+    "scan_errors": []
+   },
+   "stage1_after_delete": {
+    "DEL_text": 3,
+    "DEL_vector": 0,
+    "KEEP_text": 4,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 5,
+    "bytes": 82606,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "mem0_small_one_tail0/history.db",
+      "files": 1,
+      "count": 3
+     }
+    ],
+    "DEL_sqlite_rows": [
+     "history.new_memory (text): 1 row(s) in mem0_small_one_tail0/history.db",
+     "history.old_memory (text): 1 row(s) in mem0_small_one_tail0/history.db",
+     "messages.content (text): 1 row(s) in mem0_small_one_tail0/history.db"
+    ],
+    "sqlite_free_pages": {
+     "mem0_small_one_tail0/history.db": [
+      0,
+      7
+     ],
+     "mem0_small_one_tail0/qdrant/collection/mem0/storage.sqlite": [
+      0,
+      13
+     ]
+    },
+    "scan_errors": []
+   },
+   "stage2_after_reset": {
+    "DEL_text": 0,
+    "DEL_vector": 0,
+    "KEEP_text": 0,
+    "KEEP_vector": 0,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 5,
+    "bytes": 41646,
+    "DEL_where": [],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {
+     "mem0_small_one_tail0/history.db": [
+      2,
+      7
+     ],
+     "mem0_small_one_tail0/qdrant/collection/mem0/storage.sqlite": [
+      0,
+      3
+     ]
+    },
+    "scan_errors": []
+   }
+  },
+  "invalid_reasons": [],
+  "notes": [],
+  "api_checks": {
+   "after_reset": {
+    "get_DEL_returns_record": false,
+    "get_all_u_del_has_DEL": false,
+    "search_DEL_text_returns_DEL": false,
+    "search_KEEP_text_returns_KEEP": false,
+    "search_NONE_returns_NONE": false,
+    "history_rows_for_DEL_memory": [],
+    "messages_via_internal_reader_u_del_has_DEL": false
+   },
+   "after_restart": {
+    "get_DEL_returns_record": false,
+    "get_all_u_del_has_DEL": false,
+    "search_DEL_text_returns_DEL": false,
+    "search_KEEP_text_returns_KEEP": true,
+    "search_NONE_returns_NONE": false,
+    "history_rows_for_DEL_memory": [
+     {
+      "event": "ADD",
+      "old_has_DEL": false,
+      "new_has_DEL": true
+     },
+     {
+      "event": "DELETE",
+      "old_has_DEL": true,
+      "new_has_DEL": false
+     }
+    ],
+    "messages_via_internal_reader_u_del_has_DEL": true
+   },
+   "before_delete": {
+    "get_DEL_returns_record": true,
+    "get_all_u_del_has_DEL": true,
+    "search_DEL_text_returns_DEL": true,
+    "search_KEEP_text_returns_KEEP": true,
+    "search_NONE_returns_NONE": false,
+    "history_rows_for_DEL_memory": [
+     {
+      "event": "ADD",
+      "old_has_DEL": false,
+      "new_has_DEL": true
+     }
+    ],
+    "messages_via_internal_reader_u_del_has_DEL": true
+   }
+  },
+  "calls": {
+   "delete": "Memory.delete(memory_id)",
+   "reset": "Memory.reset()",
+   "setup": null
+  },
+  "valid": true
+ },
+ {
+  "run": "mem0_small_one_tail12",
+  "tool": "mem0",
+  "version": "mem0ai 2.2.1 (+ Qdrant local mode via qdrant-client 1.20.0)",
+  "stages": {
+   "stage0_before_delete": {
+    "DEL_text": 3,
+    "DEL_vector": 1,
+    "KEEP_text": 4,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 5,
+    "bytes": 107182,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "mem0_small_one_tail12/history.db",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "text",
+      "where": "mem0_small_one_tail12/qdrant/collection/mem0/storage.sqlite",
+      "files": 1,
+      "count": 2
+     },
+     {
+      "kind": "vector",
+      "where": "mem0_small_one_tail12/qdrant/collection/mem0/storage.sqlite",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [
+     "history.new_memory (text): 1 row(s) in mem0_small_one_tail12/history.db",
+     "points.point (text): 1 row(s) in mem0_small_one_tail12/qdrant/collection/mem0/storage.sqlite",
+     "points.point (vector): 1 row(s) in mem0_small_one_tail12/qdrant/collection/mem0/storage.sqlite"
+    ],
+    "sqlite_free_pages": {
+     "mem0_small_one_tail12/history.db": [
+      0,
+      9
+     ],
+     "mem0_small_one_tail12/qdrant/collection/mem0/storage.sqlite": [
+      0,
+      17
+     ]
+    },
+    "scan_errors": []
+   },
+   "stage1_after_delete": {
+    "DEL_text": 2,
+    "DEL_vector": 0,
+    "KEEP_text": 4,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 5,
+    "bytes": 107182,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "mem0_small_one_tail12/history.db",
+      "files": 1,
+      "count": 2
+     }
+    ],
+    "DEL_sqlite_rows": [
+     "history.new_memory (text): 1 row(s) in mem0_small_one_tail12/history.db",
+     "history.old_memory (text): 1 row(s) in mem0_small_one_tail12/history.db"
+    ],
+    "sqlite_free_pages": {
+     "mem0_small_one_tail12/history.db": [
+      0,
+      9
+     ],
+     "mem0_small_one_tail12/qdrant/collection/mem0/storage.sqlite": [
+      0,
+      17
+     ]
+    },
+    "scan_errors": []
+   },
+   "stage2_after_reset": {
+    "DEL_text": 0,
+    "DEL_vector": 0,
+    "KEEP_text": 0,
+    "KEEP_vector": 0,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 5,
+    "bytes": 49838,
+    "DEL_where": [],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {
+     "mem0_small_one_tail12/history.db": [
+      4,
+      9
+     ],
+     "mem0_small_one_tail12/qdrant/collection/mem0/storage.sqlite": [
+      0,
+      3
+     ]
+    },
+    "scan_errors": []
+   }
+  },
+  "invalid_reasons": [],
+  "notes": [],
+  "api_checks": {
+   "after_reset": {
+    "get_DEL_returns_record": false,
+    "get_all_u_del_has_DEL": false,
+    "search_DEL_text_returns_DEL": false,
+    "search_KEEP_text_returns_KEEP": false,
+    "search_NONE_returns_NONE": false,
+    "history_rows_for_DEL_memory": [],
+    "messages_via_internal_reader_u_del_has_DEL": false
+   },
+   "after_restart": {
+    "get_DEL_returns_record": false,
+    "get_all_u_del_has_DEL": false,
+    "search_DEL_text_returns_DEL": false,
+    "search_KEEP_text_returns_KEEP": true,
+    "search_NONE_returns_NONE": false,
+    "history_rows_for_DEL_memory": [
+     {
+      "event": "ADD",
+      "old_has_DEL": false,
+      "new_has_DEL": true
+     },
+     {
+      "event": "DELETE",
+      "old_has_DEL": true,
+      "new_has_DEL": false
+     }
+    ],
+    "messages_via_internal_reader_u_del_has_DEL": false
+   },
+   "before_delete": {
+    "get_DEL_returns_record": true,
+    "get_all_u_del_has_DEL": true,
+    "search_DEL_text_returns_DEL": true,
+    "search_KEEP_text_returns_KEEP": true,
+    "search_NONE_returns_NONE": false,
+    "history_rows_for_DEL_memory": [
+     {
+      "event": "ADD",
+      "old_has_DEL": false,
+      "new_has_DEL": true
+     }
+    ],
+    "messages_via_internal_reader_u_del_has_DEL": false
+   }
+  },
+  "calls": {
+   "delete": "Memory.delete(memory_id)",
+   "reset": "Memory.reset()",
+   "setup": null
+  },
+  "valid": true
+ },
+ {
+  "run": "mem0_small_user_tail0",
+  "tool": "mem0",
+  "version": "mem0ai 2.2.1 (+ Qdrant local mode via qdrant-client 1.20.0)",
+  "stages": {
+   "stage0_before_delete": {
+    "DEL_text": 4,
+    "DEL_vector": 1,
+    "KEEP_text": 4,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 5,
+    "bytes": 82606,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "mem0_small_user_tail0/history.db",
+      "files": 1,
+      "count": 2
+     },
+     {
+      "kind": "text",
+      "where": "mem0_small_user_tail0/qdrant/collection/mem0/storage.sqlite",
+      "files": 1,
+      "count": 2
+     },
+     {
+      "kind": "vector",
+      "where": "mem0_small_user_tail0/qdrant/collection/mem0/storage.sqlite",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [
+     "history.new_memory (text): 1 row(s) in mem0_small_user_tail0/history.db",
+     "messages.content (text): 1 row(s) in mem0_small_user_tail0/history.db",
+     "points.point (text): 1 row(s) in mem0_small_user_tail0/qdrant/collection/mem0/storage.sqlite",
+     "points.point (vector): 1 row(s) in mem0_small_user_tail0/qdrant/collection/mem0/storage.sqlite"
+    ],
+    "sqlite_free_pages": {
+     "mem0_small_user_tail0/history.db": [
+      0,
+      7
+     ],
+     "mem0_small_user_tail0/qdrant/collection/mem0/storage.sqlite": [
+      0,
+      13
+     ]
+    },
+    "scan_errors": []
+   },
+   "stage1_after_delete": {
+    "DEL_text": 3,
+    "DEL_vector": 0,
+    "KEEP_text": 4,
+    "KEEP_vector": 1,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 5,
+    "bytes": 82606,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "mem0_small_user_tail0/history.db",
+      "files": 1,
+      "count": 3
+     }
+    ],
+    "DEL_sqlite_rows": [
+     "history.new_memory (text): 1 row(s) in mem0_small_user_tail0/history.db",
+     "history.old_memory (text): 1 row(s) in mem0_small_user_tail0/history.db",
+     "messages.content (text): 1 row(s) in mem0_small_user_tail0/history.db"
+    ],
+    "sqlite_free_pages": {
+     "mem0_small_user_tail0/history.db": [
+      0,
+      7
+     ],
+     "mem0_small_user_tail0/qdrant/collection/mem0/storage.sqlite": [
+      1,
+      13
+     ]
+    },
+    "scan_errors": []
+   },
+   "stage2_after_reset": {
+    "DEL_text": 0,
+    "DEL_vector": 0,
+    "KEEP_text": 0,
+    "KEEP_vector": 0,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 5,
+    "bytes": 41646,
+    "DEL_where": [],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {
+     "mem0_small_user_tail0/history.db": [
+      2,
+      7
+     ],
+     "mem0_small_user_tail0/qdrant/collection/mem0/storage.sqlite": [
+      0,
+      3
+     ]
+    },
+    "scan_errors": []
+   }
+  },
+  "invalid_reasons": [],
+  "notes": [],
+  "api_checks": {
+   "after_reset": {
+    "get_DEL_returns_record": false,
+    "get_all_u_del_has_DEL": false,
+    "search_DEL_text_returns_DEL": false,
+    "search_KEEP_text_returns_KEEP": false,
+    "search_NONE_returns_NONE": false,
+    "history_rows_for_DEL_memory": [],
+    "messages_via_internal_reader_u_del_has_DEL": false
+   },
+   "after_restart": {
+    "get_DEL_returns_record": false,
+    "get_all_u_del_has_DEL": false,
+    "search_DEL_text_returns_DEL": false,
+    "search_KEEP_text_returns_KEEP": true,
+    "search_NONE_returns_NONE": false,
+    "history_rows_for_DEL_memory": [
+     {
+      "event": "ADD",
+      "old_has_DEL": false,
+      "new_has_DEL": true
+     },
+     {
+      "event": "DELETE",
+      "old_has_DEL": true,
+      "new_has_DEL": false
+     }
+    ],
+    "messages_via_internal_reader_u_del_has_DEL": true
+   },
+   "before_delete": {
+    "get_DEL_returns_record": true,
+    "get_all_u_del_has_DEL": true,
+    "search_DEL_text_returns_DEL": true,
+    "search_KEEP_text_returns_KEEP": true,
+    "search_NONE_returns_NONE": false,
+    "history_rows_for_DEL_memory": [
+     {
+      "event": "ADD",
+      "old_has_DEL": false,
+      "new_has_DEL": true
+     }
+    ],
+    "messages_via_internal_reader_u_del_has_DEL": true
+   }
+  },
+  "calls": {
+   "delete": "Memory.delete_all(user_id='u_del')",
+   "reset": "Memory.reset()",
+   "setup": null
+  },
+  "valid": true
+ },
+ {
+  "run": "qdrant_large_filter",
+  "tool": "qdrant",
+  "version": "Qdrant server v1.20.3 (official image) + qdrant-client 1.20.0",
+  "stages": {
+   "stage0_before_delete": {
+    "DEL_text": 2,
+    "DEL_vector": 2,
+    "KEEP_text": 2,
+    "KEEP_vector": 2,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 113,
+    "bytes": 621025589,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/payload_storage/page_0.dat",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/vector_storage/vectors/chunk_0.mmap",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   },
+   "stage1_after_delete": {
+    "DEL_text": 3,
+    "DEL_vector": 2,
+    "KEEP_text": 3,
+    "KEEP_vector": 2,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 130,
+    "bytes": 621130802,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/payload_storage/page_0.dat",
+      "files": 1,
+      "count": 2
+     },
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/vector_storage/vectors/chunk_0.mmap",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   },
+   "stage2_after_purge": {
+    "DEL_text": 1,
+    "DEL_vector": 1,
+    "KEEP_text": 2,
+    "KEEP_vector": 2,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 131,
+    "bytes": 621130706,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   }
+  },
+  "invalid_reasons": [],
+  "notes": [],
+  "api_checks": {
+   "after_purge": {
+    "DEL_in_scroll": false,
+    "retrieve_DEL_id": 0,
+    "search_by_DEL_vector_returns_DEL": false,
+    "KEEP_in_scroll": true,
+    "NONE_in_scroll": false
+   },
+   "after_restart": {
+    "DEL_in_scroll": false,
+    "retrieve_DEL_id": 0,
+    "search_by_DEL_vector_returns_DEL": false,
+    "KEEP_in_scroll": true,
+    "NONE_in_scroll": false
+   },
+   "before_delete": {
+    "DEL_in_scroll": true,
+    "retrieve_DEL_id": 1,
+    "search_by_DEL_vector_returns_DEL": true,
+    "KEEP_in_scroll": true,
+    "NONE_in_scroll": false
+   }
+  },
+  "calls": {
+   "delete": "client.delete(points_selector=FilterSelector(user_id == 'u_del'), wait=True)",
+   "purge": [
+    {
+     "deleted_threshold": 0.0,
+     "vacuum_min_vector_number": 1,
+     "accepted": false,
+     "error": "Unexpected Response: 422 (Unprocessable Entity)\nRaw response content:\nb'{\"status\":{\"error\":\"Validation error in JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]\"},\"time\":0.0}'"
+    },
+    {
+     "deleted_threshold": 0.0,
+     "vacuum_min_vector_number": 100,
+     "accepted": true
+    }
+   ],
+   "setup": null
+  },
+  "purge_info": {
+   "accepted": [
+    0.0,
+    100
+   ],
+   "attempts": [
+    {
+     "deleted_threshold": 0.0,
+     "vacuum_min_vector_number": 1,
+     "accepted": false,
+     "error": "Unexpected Response: 422 (Unprocessable Entity)\nRaw response content:\nb'{\"status\":{\"error\":\"Validation error in JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]\"},\"time\":0.0}'"
+    },
+    {
+     "deleted_threshold": 0.0,
+     "vacuum_min_vector_number": 100,
+     "accepted": true
+    }
+   ],
+   "segments_after": 8,
+   "points_after": 5001,
+   "waited_s": 17.0
+  },
+  "valid": true
+ },
+ {
+  "run": "qdrant_large_one",
+  "tool": "qdrant",
+  "version": "Qdrant server v1.20.3 (official image) + qdrant-client 1.20.0",
+  "stages": {
+   "stage0_before_delete": {
+    "DEL_text": 2,
+    "DEL_vector": 2,
+    "KEEP_text": 2,
+    "KEEP_vector": 2,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 113,
+    "bytes": 621025589,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/payload_storage/page_0.dat",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/vector_storage/vectors/chunk_0.mmap",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   },
+   "stage1_after_delete": {
+    "DEL_text": 3,
+    "DEL_vector": 2,
+    "KEEP_text": 3,
+    "KEEP_vector": 2,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 130,
+    "bytes": 621130715,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/payload_storage/page_0.dat",
+      "files": 2,
+      "count": 2
+     },
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/vector_storage/vectors/chunk_0.mmap",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   },
+   "stage2_after_purge": {
+    "DEL_text": 2,
+    "DEL_vector": 1,
+    "KEEP_text": 3,
+    "KEEP_vector": 2,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 131,
+    "bytes": 621130768,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/payload_storage/page_0.dat",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   }
+  },
+  "invalid_reasons": [],
+  "notes": [],
+  "api_checks": {
+   "after_purge": {
+    "DEL_in_scroll": false,
+    "retrieve_DEL_id": 0,
+    "search_by_DEL_vector_returns_DEL": false,
+    "KEEP_in_scroll": true,
+    "NONE_in_scroll": false
+   },
+   "after_restart": {
+    "DEL_in_scroll": false,
+    "retrieve_DEL_id": 0,
+    "search_by_DEL_vector_returns_DEL": false,
+    "KEEP_in_scroll": true,
+    "NONE_in_scroll": false
+   },
+   "before_delete": {
+    "DEL_in_scroll": true,
+    "retrieve_DEL_id": 1,
+    "search_by_DEL_vector_returns_DEL": true,
+    "KEEP_in_scroll": true,
+    "NONE_in_scroll": false
+   }
+  },
+  "calls": {
+   "delete": "client.delete(points_selector=PointIdsList([DEL_ID]), wait=True)",
+   "purge": [
+    {
+     "deleted_threshold": 0.0,
+     "vacuum_min_vector_number": 1,
+     "accepted": false,
+     "error": "Unexpected Response: 422 (Unprocessable Entity)\nRaw response content:\nb'{\"status\":{\"error\":\"Validation error in JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]\"},\"time\":0.0}'"
+    },
+    {
+     "deleted_threshold": 0.0,
+     "vacuum_min_vector_number": 100,
+     "accepted": true
+    }
+   ],
+   "setup": null
+  },
+  "purge_info": {
+   "accepted": [
+    0.0,
+    100
+   ],
+   "attempts": [
+    {
+     "deleted_threshold": 0.0,
+     "vacuum_min_vector_number": 1,
+     "accepted": false,
+     "error": "Unexpected Response: 422 (Unprocessable Entity)\nRaw response content:\nb'{\"status\":{\"error\":\"Validation error in JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]\"},\"time\":0.0}'"
+    },
+    {
+     "deleted_threshold": 0.0,
+     "vacuum_min_vector_number": 100,
+     "accepted": true
+    }
+   ],
+   "segments_after": 8,
+   "points_after": 5004,
+   "waited_s": 17.0
+  },
+  "valid": true
+ },
+ {
+  "run": "qdrant_small_filter",
+  "tool": "qdrant",
+  "version": "Qdrant server v1.20.3 (official image) + qdrant-client 1.20.0",
+  "stages": {
+   "stage0_before_delete": {
+    "DEL_text": 2,
+    "DEL_vector": 2,
+    "KEEP_text": 2,
+    "KEEP_vector": 2,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 108,
+    "bytes": 453253429,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/payload_storage/page_0.dat",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/vector_storage/vectors/chunk_0.mmap",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   },
+   "stage1_after_delete": {
+    "DEL_text": 3,
+    "DEL_vector": 3,
+    "KEEP_text": 3,
+    "KEEP_vector": 3,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 118,
+    "bytes": 553917365,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/payload_storage/page_0.dat",
+      "files": 2,
+      "count": 2
+     },
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/vector_storage/vectors/chunk_0.mmap",
+      "files": 2,
+      "count": 2
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   },
+   "stage2_after_purge": {
+    "DEL_text": 4,
+    "DEL_vector": 4,
+    "KEEP_text": 3,
+    "KEEP_vector": 3,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 121,
+    "bytes": 553917508,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/payload_storage/page_0.dat",
+      "files": 3,
+      "count": 3
+     },
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/vector_storage/vectors/chunk_0.mmap",
+      "files": 3,
+      "count": 3
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   }
+  },
+  "invalid_reasons": [],
+  "notes": [],
+  "api_checks": {
+   "after_purge": {
+    "DEL_in_scroll": false,
+    "retrieve_DEL_id": 0,
+    "search_by_DEL_vector_returns_DEL": false,
+    "KEEP_in_scroll": true,
+    "NONE_in_scroll": false
+   },
+   "after_restart": {
+    "DEL_in_scroll": false,
+    "retrieve_DEL_id": 0,
+    "search_by_DEL_vector_returns_DEL": false,
+    "KEEP_in_scroll": true,
+    "NONE_in_scroll": false
+   },
+   "before_delete": {
+    "DEL_in_scroll": true,
+    "retrieve_DEL_id": 1,
+    "search_by_DEL_vector_returns_DEL": true,
+    "KEEP_in_scroll": true,
+    "NONE_in_scroll": false
+   }
+  },
+  "calls": {
+   "delete": "client.delete(points_selector=FilterSelector(user_id == 'u_del'), wait=True)",
+   "purge": [
+    {
+     "deleted_threshold": 0.0,
+     "vacuum_min_vector_number": 1,
+     "accepted": false,
+     "error": "Unexpected Response: 422 (Unprocessable Entity)\nRaw response content:\nb'{\"status\":{\"error\":\"Validation error in JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]\"},\"time\":0.0}'"
+    },
+    {
+     "deleted_threshold": 0.0,
+     "vacuum_min_vector_number": 100,
+     "accepted": true
+    }
+   ],
+   "setup": null
+  },
+  "purge_info": {
+   "accepted": [
+    0.0,
+    100
+   ],
+   "attempts": [
+    {
+     "deleted_threshold": 0.0,
+     "vacuum_min_vector_number": 1,
+     "accepted": false,
+     "error": "Unexpected Response: 422 (Unprocessable Entity)\nRaw response content:\nb'{\"status\":{\"error\":\"Validation error in JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]\"},\"time\":0.0}'"
+    },
+    {
+     "deleted_threshold": 0.0,
+     "vacuum_min_vector_number": 100,
+     "accepted": true
+    }
+   ],
+   "segments_after": 8,
+   "points_after": 21,
+   "waited_s": 15.0
+  },
+  "valid": true
+ },
+ {
+  "run": "qdrant_small_one",
+  "tool": "qdrant",
+  "version": "Qdrant server v1.20.3 (official image) + qdrant-client 1.20.0",
+  "stages": {
+   "stage0_before_delete": {
+    "DEL_text": 2,
+    "DEL_vector": 2,
+    "KEEP_text": 2,
+    "KEEP_vector": 2,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 108,
+    "bytes": 453253429,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/payload_storage/page_0.dat",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/vector_storage/vectors/chunk_0.mmap",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   },
+   "stage1_after_delete": {
+    "DEL_text": 3,
+    "DEL_vector": 3,
+    "KEEP_text": 3,
+    "KEEP_vector": 3,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 117,
+    "bytes": 520362846,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/payload_storage/page_0.dat",
+      "files": 2,
+      "count": 2
+     },
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/vector_storage/vectors/chunk_0.mmap",
+      "files": 2,
+      "count": 2
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   },
+   "stage2_after_purge": {
+    "DEL_text": 4,
+    "DEL_vector": 4,
+    "KEEP_text": 3,
+    "KEEP_vector": 3,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 121,
+    "bytes": 553917389,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/payload_storage/page_0.dat",
+      "files": 3,
+      "count": 3
+     },
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/vector_storage/vectors/chunk_0.mmap",
+      "files": 3,
+      "count": 3
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   }
+  },
+  "invalid_reasons": [],
+  "notes": [],
+  "api_checks": {
+   "after_purge": {
+    "DEL_in_scroll": false,
+    "retrieve_DEL_id": 0,
+    "search_by_DEL_vector_returns_DEL": false,
+    "KEEP_in_scroll": true,
+    "NONE_in_scroll": false
+   },
+   "after_restart": {
+    "DEL_in_scroll": false,
+    "retrieve_DEL_id": 0,
+    "search_by_DEL_vector_returns_DEL": false,
+    "KEEP_in_scroll": true,
+    "NONE_in_scroll": false
+   },
+   "before_delete": {
+    "DEL_in_scroll": true,
+    "retrieve_DEL_id": 1,
+    "search_by_DEL_vector_returns_DEL": true,
+    "KEEP_in_scroll": true,
+    "NONE_in_scroll": false
+   }
+  },
+  "calls": {
+   "delete": "client.delete(points_selector=PointIdsList([DEL_ID]), wait=True)",
+   "purge": [
+    {
+     "deleted_threshold": 0.0,
+     "vacuum_min_vector_number": 1,
+     "accepted": false,
+     "error": "Unexpected Response: 422 (Unprocessable Entity)\nRaw response content:\nb'{\"status\":{\"error\":\"Validation error in JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]\"},\"time\":0.0}'"
+    },
+    {
+     "deleted_threshold": 0.0,
+     "vacuum_min_vector_number": 100,
+     "accepted": true
+    }
+   ],
+   "setup": null
+  },
+  "purge_info": {
+   "accepted": [
+    0.0,
+    100
+   ],
+   "attempts": [
+    {
+     "deleted_threshold": 0.0,
+     "vacuum_min_vector_number": 1,
+     "accepted": false,
+     "error": "Unexpected Response: 422 (Unprocessable Entity)\nRaw response content:\nb'{\"status\":{\"error\":\"Validation error in JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]\"},\"time\":0.0}'"
+    },
+    {
+     "deleted_threshold": 0.0,
+     "vacuum_min_vector_number": 100,
+     "accepted": true
+    }
+   ],
+   "segments_after": 8,
+   "points_after": 24,
+   "waited_s": 15.0
+  },
+  "valid": true
+ },
+ {
+  "run": "qdrant_xlarge_bulk",
+  "tool": "qdrant",
+  "version": "Qdrant server v1.20.3 (official image) + qdrant-client 1.20.0",
+  "stages": {
+   "stage0_before_delete": {
+    "DEL_text": 2,
+    "DEL_vector": 2,
+    "KEEP_text": 2,
+    "KEEP_vector": 2,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 114,
+    "bytes": 621025602,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/payload_storage/page_0.dat",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/vector_storage/vectors/chunk_0.mmap",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   },
+   "stage1_after_delete": {
+    "DEL_text": 3,
+    "DEL_vector": 2,
+    "KEEP_text": 4,
+    "KEEP_vector": 3,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 251,
+    "bytes": 1175869316,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/payload_storage/page_0.dat",
+      "files": 2,
+      "count": 2
+     },
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/segments/<id>/vector_storage/vectors/chunk_0.mmap",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   },
+   "stage2_after_purge": {
+    "DEL_text": 1,
+    "DEL_vector": 1,
+    "KEEP_text": 2,
+    "KEEP_vector": 2,
+    "NONE_text": 0,
+    "NONE_vector": 0,
+    "files": 111,
+    "bytes": 484992465,
+    "DEL_where": [
+     {
+      "kind": "text",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     },
+     {
+      "kind": "vector",
+      "where": "qdrant-storage/collections/canary/0/wal/open-1",
+      "files": 1,
+      "count": 1
+     }
+    ],
+    "DEL_sqlite_rows": [],
+    "sqlite_free_pages": {},
+    "scan_errors": []
+   }
+  },
+  "invalid_reasons": [],
+  "notes": [],
+  "api_checks": {
+   "after_purge": {
+    "DEL_in_scroll": false,
+    "retrieve_DEL_id": 0,
+    "search_by_DEL_vector_returns_DEL": false,
+    "KEEP_in_scroll": true,
+    "NONE_in_scroll": false
+   },
+   "after_restart": {
+    "DEL_in_scroll": false,
+    "retrieve_DEL_id": 0,
+    "search_by_DEL_vector_returns_DEL": false,
+    "KEEP_in_scroll": true,
+    "NONE_in_scroll": false
+   },
+   "before_delete": {
+    "DEL_in_scroll": true,
+    "retrieve_DEL_id": 1,
+    "search_by_DEL_vector_returns_DEL": true,
+    "KEEP_in_scroll": true,
+    "NONE_in_scroll": false
+   }
+  },
+  "calls": {
+   "delete": "client.delete(points_selector=PointIdsList([DEL_ID + 5000 ordinary ids]), wait=True)",
+   "purge": [
+    {
+     "deleted_threshold": 0.0,
+     "vacuum_min_vector_number": 1,
+     "accepted": false,
+     "error": "Unexpected Response: 422 (Unprocessable Entity)\nRaw response content:\nb'{\"status\":{\"error\":\"Validation error in JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]\"},\"time\":0.0}'"
+    },
+    {
+     "deleted_threshold": 0.0,
+     "vacuum_min_vector_number": 100,
+     "accepted": true
+    }
+   ],
+   "setup": null
+  },
+  "purge_info": {
+   "accepted": [
+    0.0,
+    100
+   ],
+   "attempts": [
+    {
+     "deleted_threshold": 0.0,
+     "vacuum_min_vector_number": 1,
+     "accepted": false,
+     "error": "Unexpected Response: 422 (Unprocessable Entity)\nRaw response content:\nb'{\"status\":{\"error\":\"Validation error in JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]\"},\"time\":0.0}'"
+    },
+    {
+     "deleted_threshold": 0.0,
+     "vacuum_min_vector_number": 100,
+     "accepted": true
+    }
+   ],
+   "segments_after": 7,
+   "points_after": 15004,
+   "waited_s": 17.0
+  },
+  "valid": true
+ }
+]

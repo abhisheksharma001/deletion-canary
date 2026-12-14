@@ -1,0 +1,492 @@
+{
+ "stage": "stage1_after_delete",
+ "roots": [
+  "/work/data/lancedb_large_bulk"
+ ],
+ "hits": [
+  {
+   "canary": "DEL",
+   "kind": "text",
+   "encoding": "utf8",
+   "file": "lancedb_large_bulk/db/canary.lance/data/0111010011110010011100008a3c794a83944b510f71d06edd.lance",
+   "count": 1,
+   "first_offsets": [
+    251
+   ]
+  },
+  {
+   "canary": "DEL",
+   "kind": "vector",
+   "encoding": "f32le_full",
+   "file": "lancedb_large_bulk/db/canary.lance/data/0111010011110010011100008a3c794a83944b510f71d06edd.lance",
+   "count": 1,
+   "first_offsets": [
+    576
+   ]
+  },
+  {
+   "canary": "DEL",
+   "kind": "vector",
+   "encoding": "f32le_half",
+   "file": "lancedb_large_bulk/db/canary.lance/data/0111010011110010011100008a3c794a83944b510f71d06edd.lance",
+   "count": 1,
+   "first_offsets": [
+    576
+   ]
+  },
+  {
+   "canary": "KEEP",
+   "kind": "text",
+   "encoding": "utf8",
+   "file": "lancedb_large_bulk/db/canary.lance/data/0111010011110010011100008a3c794a83944b510f71d06edd.lance",
+   "count": 1,
+   "first_offsets": [
+    318
+   ]
+  },
+  {
+   "canary": "KEEP",
+   "kind": "vector",
+   "encoding": "f32le_full",
+   "file": "lancedb_large_bulk/db/canary.lance/data/0111010011110010011100008a3c794a83944b510f71d06edd.lance",
+   "count": 1,
+   "first_offsets": [
+    832
+   ]
+  },
+  {
+   "canary": "KEEP",
+   "kind": "vector",
+   "encoding": "f32le_half",
+   "file": "lancedb_large_bulk/db/canary.lance/data/0111010011110010011100008a3c794a83944b510f71d06edd.lance",
+   "count": 1,
+   "first_offsets": [
+    832
+   ]
+  }
+ ],
+ "files": [
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_deletions/0-21-7587612994426621726.arrow",
+   "size": 762
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_deletions/1-21-3697150778633580067.arrow",
+   "size": 762
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_deletions/10-21-17728135773401119805.arrow",
+   "size": 634
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_deletions/11-21-5275377601065024857.arrow",
+   "size": 762
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_deletions/12-21-3504845332213714673.arrow",
+   "size": 762
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_deletions/13-21-17586043677193074871.arrow",
+   "size": 762
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_deletions/14-21-154580422283920587.arrow",
+   "size": 762
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_deletions/15-21-2045171780828503576.arrow",
+   "size": 762
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_deletions/16-21-5615920909054820275.arrow",
+   "size": 762
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_deletions/17-21-15293370285306029388.arrow",
+   "size": 762
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_deletions/18-21-17866075730084634941.arrow",
+   "size": 762
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_deletions/19-21-17076831849016588553.arrow",
+   "size": 762
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_deletions/2-21-11324683637908865563.arrow",
+   "size": 762
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_deletions/20-21-1736317470714007620.arrow",
+   "size": 762
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_deletions/3-21-6456689358133923895.arrow",
+   "size": 762
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_deletions/4-21-703065231414074038.arrow",
+   "size": 762
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_deletions/5-21-6355172567658202129.arrow",
+   "size": 762
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_deletions/6-21-6421332433137966350.arrow",
+   "size": 762
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_deletions/7-21-16024435095035660150.arrow",
+   "size": 762
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_deletions/8-21-13014818959963135573.arrow",
+   "size": 762
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_deletions/9-21-18420704232876940602.arrow",
+   "size": 762
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/0-7f0bac40-e7aa-4f76-9b08-a7b2aafeadeb.txn",
+   "size": 277
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/1-d363e26c-1549-4389-9773-df6b580d73de.txn",
+   "size": 128
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/10-52849074-69c8-48ef-85e0-315f478aa41b.txn",
+   "size": 126
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/11-923ec1a6-0397-4ab8-b040-69f5283572dc.txn",
+   "size": 128
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/12-2b63538d-3661-41aa-ac82-ec1c98aebb4e.txn",
+   "size": 128
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/13-97b9a329-f740-4ce2-8ffe-ebb99d5006e4.txn",
+   "size": 128
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/14-154a108f-de82-4ab6-be51-ba1705393a70.txn",
+   "size": 128
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/15-f2d94c8b-7452-4751-9ba8-08d7077f51b3.txn",
+   "size": 128
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/16-0ef75e47-bf1b-44df-8ef0-6ef0ef6293f0.txn",
+   "size": 128
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/17-44e006c5-9ef1-4add-82ab-0286b8b2df3b.txn",
+   "size": 128
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/18-9f9bf03e-c1f1-4fe8-922a-78f7ae3de53b.txn",
+   "size": 128
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/19-79bcd185-8ccd-43d5-8875-3d9bc2e41e9a.txn",
+   "size": 128
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/2-72862dd4-d1c4-4c3d-828a-085ec307c231.txn",
+   "size": 128
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/20-117f5ea1-31d7-4f0a-b9d9-e93f1e630408.txn",
+   "size": 128
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/21-84ae5a48-a0ff-4d3b-aad8-65e094c81775.txn",
+   "size": 8204
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/3-0bac1eff-54d8-4e63-b3ca-09cdbe5466aa.txn",
+   "size": 128
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/4-26b03872-8df8-4b2d-8012-8b05c959b98f.txn",
+   "size": 128
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/5-0a1edabf-2f7f-40f5-838d-a040ae09da6b.txn",
+   "size": 128
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/6-9b635383-bbdd-487d-87b1-7eb0b6373bac.txn",
+   "size": 128
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/7-13a546a4-7f58-4618-ad0c-330c3e1aef57.txn",
+   "size": 128
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/8-1c4e2dfd-1c47-45c7-842d-4ae0ef7d9981.txn",
+   "size": 128
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_transactions/9-8dcebe3a-851e-40d6-9ff7-75c77201cc31.txn",
+   "size": 128
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551593.manifest",
+   "size": 10647
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551594.manifest",
+   "size": 2222
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551595.manifest",
+   "size": 2135
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551596.manifest",
+   "size": 2048
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551597.manifest",
+   "size": 1961
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551598.manifest",
+   "size": 1874
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551599.manifest",
+   "size": 1787
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551600.manifest",
+   "size": 1700
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551601.manifest",
+   "size": 1613
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551602.manifest",
+   "size": 1526
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551603.manifest",
+   "size": 1439
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551604.manifest",
+   "size": 1350
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551605.manifest",
+   "size": 1266
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551606.manifest",
+   "size": 1179
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551607.manifest",
+   "size": 1092
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551608.manifest",
+   "size": 1005
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551609.manifest",
+   "size": 918
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551610.manifest",
+   "size": 831
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551611.manifest",
+   "size": 744
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551612.manifest",
+   "size": 657
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551613.manifest",
+   "size": 570
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/18446744073709551614.manifest",
+   "size": 632
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/_versions/latest_version_hint.json",
+   "size": 14
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/data/000001101110001100111110681a1b4a3395f43d82682265c1.lance",
+   "size": 77444
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/data/0000101000110101111001014d1e9b4283a2deb3afe0afeb89.lance",
+   "size": 77444
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/data/000101000110010011001000475b4c4fa19d95c52a635de4eb.lance",
+   "size": 76932
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/data/0010100001000011011011115d09164c1ab7af556ea0bbbb83.lance",
+   "size": 77572
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/data/0100011011101110101111100e400e4eb8b222f21eb5fb138e.lance",
+   "size": 77316
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/data/0111010011110010011100008a3c794a83944b510f71d06edd.lance",
+   "size": 2595
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/data/01111011111101100110000155fa1544f7806c97b053c586f0.lance",
+   "size": 77444
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/data/011111000010110110010111d3d90f4758a944d07774cba70f.lance",
+   "size": 77572
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/data/100110100011000010000011d7a997413183bea7e5738a1b86.lance",
+   "size": 76612
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/data/100110100011011101011001c6d50849e19e2658b0ddd3d6fd.lance",
+   "size": 77316
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/data/1010001010101101100010002eb30e44ebb29d7fba3927fa9d.lance",
+   "size": 76804
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/data/101001000111101001011011c79d8045728324042d6b029780.lance",
+   "size": 77444
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/data/10111110100111100110001174225f45119cc09e273fd26bf7.lance",
+   "size": 77572
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/data/1011111111111000000011017ecaa24846a542659e1469bd46.lance",
+   "size": 77444
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/data/110011100011011010110100e8c6c14bb098ca5c36f386399d.lance",
+   "size": 77572
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/data/1101001000111110000000117e6601459a8b09cb6bbbf5ac39.lance",
+   "size": 77316
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/data/1101100100101011011101101fc72241d6b2487543a6aee913.lance",
+   "size": 77444
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/data/110111010101111001011000bfa6ff4c80aa1a2b08e6426d77.lance",
+   "size": 77444
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/data/1110001110000000111101003f2d5d4c72af3def745b605b16.lance",
+   "size": 77316
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/data/1110110001111001011111004114ab41339e8f79a20ddf5053.lance",
+   "size": 77444
+  },
+  {
+   "file": "lancedb_large_bulk/db/canary.lance/data/111100000010001010001011a2ee284101b07da5be503e3cd8.lance",
+   "size": 76932
+  }
+ ],
+ "sqlite": [],
+ "errors": [],
+ "pattern_names": [
+  "DEL/text/b64_align0",
+  "DEL/text/b64_align1",
+  "DEL/text/b64_align2",
+  "DEL/text/utf16be",
+  "DEL/text/utf16le",
+  "DEL/text/utf8",
+  "DEL/vector/cbor_full",
+  "DEL/vector/cbor_half",
+  "DEL/vector/f32le_full",
+  "DEL/vector/f32le_half",
+  "DEL/vector/f64be_full",
+  "DEL/vector/f64be_half",
+  "DEL/vector/f64le_full",
+  "DEL/vector/f64le_half",
+  "DEL/vector/f64pickle_full",
+  "DEL/vector/f64pickle_half",
+  "DEL/vector/json_text",
+  "DEL/vector/json_text_compact",
+  "KEEP/text/b64_align0",
+  "KEEP/text/b64_align1",
+  "KEEP/text/b64_align2",
+  "KEEP/text/utf16be",
+  "KEEP/text/utf16le",
+  "KEEP/text/utf8",
+  "KEEP/vector/cbor_full",
+  "KEEP/vector/cbor_half",
+  "KEEP/vector/f32le_full",
+  "KEEP/vector/f32le_half",
+  "KEEP/vector/f64be_full",
+  "KEEP/vector/f64be_half",
+  "KEEP/vector/f64le_full",
+  "KEEP/vector/f64le_half",
+  "KEEP/vector/f64pickle_full",
+  "KEEP/vector/f64pickle_half",
+  "KEEP/vector/json_text",
+  "KEEP/vector/json_text_compact",
+  "NONE/text/b64_align0",
+  "NONE/text/b64_align1",
+  "NONE/text/b64_align2",
+  "NONE/text/utf16be",
+  "NONE/text/utf16le",
+  "NONE/text/utf8",
+  "NONE/vector/cbor_full",
+  "NONE/vector/cbor_half",
+  "NONE/vector/f32le_full",
+  "NONE/vector/f32le_half",
+  "NONE/vector/f64be_full",
+  "NONE/vector/f64be_half",
+  "NONE/vector/f64le_full",
+  "NONE/vector/f64le_half",
+  "NONE/vector/f64pickle_full",
+  "NONE/vector/f64pickle_half",
+  "NONE/vector/json_text",
+  "NONE/vector/json_text_compact"
+ ],
+ "totals": {
+  "DEL": {
+   "text": 1,
+   "vector": 1
+  },
+  "KEEP": {
+   "text": 1,
+   "vector": 1
+  },
+  "NONE": {
+   "text": 0,
+   "vector": 0
+  }
+ },
+ "files_scanned": 87,
+ "bytes_scanned": 1615102
+}
