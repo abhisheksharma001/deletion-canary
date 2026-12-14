@@ -1,0 +1,48 @@
+{
+ "op": "churn",
+ "before": {
+  "status": "green",
+  "optimizer_status": "ok",
+  "points_count": 24,
+  "segments_count": 1,
+  "opt": {
+   "deleted_threshold": 0.2,
+   "vacuum_min_vector_number": 1000,
+   "default_segment_number": 1,
+   "max_segment_size": null,
+   "memmap_threshold": null,
+   "indexing_threshold": 10000,
+   "flush_interval_sec": 5,
+   "max_optimization_threads": null,
+   "prevent_unoptimized": null
+  },
+  "wal": {
+   "wal_capacity_mb": 32,
+   "wal_segments_ahead": 0,
+   "wal_retain_closed": 1
+  }
+ },
+ "upserts": 15000,
+ "after": {
+  "status": "green",
+  "optimizer_status": "ok",
+  "points_count": 1024,
+  "segments_count": 1,
+  "opt": {
+   "deleted_threshold": 0.2,
+   "vacuum_min_vector_number": 1000,
+   "default_segment_number": 1,
+   "max_segment_size": null,
+   "memmap_threshold": null,
+   "indexing_threshold": 10000,
+   "flush_interval_sec": 5,
+   "max_optimization_threads": null,
+   "prevent_unoptimized": null
+  },
+  "wal": {
+   "wal_capacity_mb": 32,
+   "wal_segments_ahead": 0,
+   "wal_retain_closed": 1
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "stage": "T4_after_delete_collection",
+ "roots": [
+  "/scan/qdrant-storage"
+ ],
+ "hits": [],
+ "files": [
+  {
+   "file": "qdrant-storage/raft_state.json",
+   "size": 355
+  },
+  {
+   "file": "qdrant-storage/aliases/data.json",
+   "size": 2
+  }
+ ],
+ "sqlite": [],
+ "errors": [],
+ "pattern_names": [
+  "DEL/text/b64_align0",
+  "DEL/text/b64_align1",
+  "DEL/text/b64_align2",
+  "DEL/text/utf16be",
+  "DEL/text/utf16le",
+  "DEL/text/utf8",
+  "DEL/vector/cbor_full",
+  "DEL/vector/cbor_half",
+  "DEL/vector/f32le_full",
+  "DEL/vector/f32le_half",
+  "DEL/vector/f64be_full",
+  "DEL/vector/f64be_half",
+  "DEL/vector/f64le_full",
+  "DEL/vector/f64le_half",
+  "DEL/vector/f64pickle_full",
+  "DEL/vector/f64pickle_half",
+  "DEL/vector/json_text",
+  "DEL/vector/json_text_compact",
+  "KEEP/text/b64_align0",
+  "KEEP/text/b64_align1",
+  "KEEP/text/b64_align2",
+  "KEEP/text/utf16be",
+  "KEEP/text/utf16le",
+  "KEEP/text/utf8",
+  "KEEP/vector/cbor_full",
+  "KEEP/vector/cbor_half",
+  "KEEP/vector/f32le_full",
+  "KEEP/vector/f32le_half",
+  "KEEP/vector/f64be_full",
+  "KEEP/vector/f64be_half",
+  "KEEP/vector/f64le_full",
+  "KEEP/vector/f64le_half",
+  "KEEP/vector/f64pickle_full",
+  "KEEP/vector/f64pickle_half",
+  "KEEP/vector/json_text",
+  "KEEP/vector/json_text_compact",
+  "NONE/text/b64_align0",
+  "NONE/text/b64_align1",
+  "NONE/text/b64_align2",
+  "NONE/text/utf16be",
+  "NONE/text/utf16le",
+  "NONE/text/utf8",
+  "NONE/vector/cbor_full",
+  "NONE/vector/cbor_half",
+  "NONE/vector/f32le_full",
+  "NONE/vector/f32le_half",
+  "NONE/vector/f64be_full",
+  "NONE/vector/f64be_half",
+  "NONE/vector/f64le_full",
+  "NONE/vector/f64le_half",
+  "NONE/vector/f64pickle_full",
+  "NONE/vector/f64pickle_half",
+  "NONE/vector/json_text",
+  "NONE/vector/json_text_compact"
+ ],
+ "totals": {
+  "DEL": {
+   "text": 0,
+   "vector": 0
+  },
+  "KEEP": {
+   "text": 0,
+   "vector": 0
+  },
+  "NONE": {
+   "text": 0,
+   "vector": 0
+  }
+ },
+ "files_scanned": 2,
+ "bytes_scanned": 357
+}

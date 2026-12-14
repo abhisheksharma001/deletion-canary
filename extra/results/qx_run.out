@@ -1,0 +1,43 @@
+stopped exit=143
+stopped exit=143
+{"stage": "T1_after_delete_restart", "files": 120, "bytes": 553917774, "totals": {"DEL": {"text": 3, "vector": 3}, "KEEP": {"text": 3, "vector": 3}, "NONE": {"text": 0, "vector": 0}}}
+total 20
+drwxr-xr-x 2 root root     4096 Dec  7 21:24 .
+drwxr-xr-x 4 root root     4096 Dec  7 21:24 ..
+-rw-r--r-- 1 root root 33554432 Dec  7 21:24 open-1
+-rw-r--r-- 1 root root 33554432 Dec  7 21:24 open-2
+8
+628K	/scan/qdrant-storage
+{"op": "merge", "before": {"status": "green", "optimizer_status": "ok", "points_count": 24, "segments_count": 8, "opt": {"deleted_threshold": 0.2, "vacuum_min_vector_number": 1000, "default_segment_number": 0, "max_segment_size": null, "memmap_threshold": null, "indexing_threshold": 10000, "flush_interval_sec": 5, "max_optimization_threads": null, "prevent_unoptimized": null}, "wal": {"wal_capacity_mb": 32, "wal_segments_ahead": 0, "wal_retain_closed": 1}}, "tries": [[{"default_segment_number": 1}, "accepted"]], "after": {"status": "green", "optimizer_status": "ok", "points_count": 24, "segments_count": 1, "opt": {"deleted_threshold": 0.2, "vacuum_min_vector_number": 1000, "default_segment_number": 1, "max_segment_size": null, "memmap_threshold": null, "indexing_threshold": 10000, "flush_interval_sec": 5, "max_optimization_threads": null, "prevent_unoptimized": null}, "wal": {"wal_capacity_mb": 32, "wal_segments_ahead": 0, "wal_retain_closed": 1}}}
+stopped exit=143
+stopped exit=143
+{"stage": "T2_after_merge_route", "files": 26, "bytes": 136350086, "totals": {"DEL": {"text": 1, "vector": 1}, "KEEP": {"text": 2, "vector": 2}, "NONE": {"text": 0, "vector": 0}}}
+total 24
+drwxr-xr-x 2 root root     4096 Dec  7 21:24 .
+drwxr-xr-x 4 root root     4096 Dec  7 21:25 ..
+-rw-r--r-- 1 root root       15 Dec  7 21:24 first-index
+-rw-r--r-- 1 root root 33554432 Dec  7 21:24 open-1
+-rw-r--r-- 1 root root 33554432 Dec  7 21:24 open-2
+1
+164K	/scan/qdrant-storage
+{"op": "churn", "before": {"status": "green", "optimizer_status": "ok", "points_count": 24, "segments_count": 1, "opt": {"deleted_threshold": 0.2, "vacuum_min_vector_number": 1000, "default_segment_number": 1, "max_segment_size": null, "memmap_threshold": null, "indexing_threshold": 10000, "flush_interval_sec": 5, "max_optimization_threads": null, "prevent_unoptimized": null}, "wal": {"wal_capacity_mb": 32, "wal_segments_ahead": 0, "wal_retain_closed": 1}}, "upserts": 15000, "after": {"status": "green", "optimizer_status": "ok", "points_count": 1024, "segments_count": 1, "opt": {"deleted_threshold": 0.2, "vacuum_min_vector_number": 1000, "default_segment_number": 1, "max_segment_size": null, "memmap_threshold": null, "indexing_threshold": 10000, "flush_interval_sec": 5, "max_optimization_threads": null, "prevent_unoptimized": null}, "wal": {"wal_capacity_mb": 32, "wal_segments_ahead": 0, "wal_retain_closed": 1}}}
+stopped exit=143
+{"op": "info", "info": {"status": "green", "optimizer_status": "ok", "points_count": 1024, "segments_count": 1, "opt": {"deleted_threshold": 0.2, "vacuum_min_vector_number": 1000, "default_segment_number": 1, "max_segment_size": null, "memmap_threshold": null, "indexing_threshold": 10000, "flush_interval_sec": 5, "max_optimization_threads": null, "prevent_unoptimized": null}, "wal": {"wal_capacity_mb": 32, "wal_segments_ahead": 0, "wal_retain_closed": 1}}}
+stopped exit=143
+{"stage": "T3_after_wal_churn", "files": 28, "bytes": 169925538, "totals": {"DEL": {"text": 0, "vector": 0}, "KEEP": {"text": 1, "vector": 1}, "NONE": {"text": 0, "vector": 0}}}
+total 54032
+drwxr-xr-x 2 root root     4096 Dec  7 21:25 .
+drwxr-xr-x 4 root root     4096 Dec  7 21:25 ..
+-rw-r--r-- 1 root root 33554432 Dec  7 21:25 closed-101
+-rw-r--r-- 1 root root       17 Dec  7 21:25 first-index
+-rw-r--r-- 1 root root 33554432 Dec  7 21:25 open-5
+-rw-r--r-- 1 root root 33554432 Dec  7 21:25 open-6
+1
+55M	/scan/qdrant-storage
+{"op": "dropcol", "deleted": true}
+stopped exit=143
+{"stage": "T4_after_delete_collection", "files": 2, "bytes": 357, "totals": {"DEL": {"text": 0, "vector": 0}, "KEEP": {"text": 0, "vector": 0}, "NONE": {"text": 0, "vector": 0}}}
+0
+24K	/scan/qdrant-storage
+QX DONE
+EXIT 0

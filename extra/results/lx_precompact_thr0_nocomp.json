@@ -1,0 +1,57 @@
+[
+ {
+  "stage": "before_delete_after_precompact",
+  "DEL": 1,
+  "KEEP": 1,
+  "plain_ordinary": 1,
+  "DEL_vec": 1,
+  "KEEP_vec": 1,
+  "files": 4,
+  "field_meta": "{b'lance-encoding:compression': b'none'}",
+  "rows": 5002,
+  "DEL_readable_latest": true
+ },
+ {
+  "stage": "after_delete",
+  "DEL": 1,
+  "KEEP": 1,
+  "plain_ordinary": 1,
+  "DEL_vec": 1,
+  "KEEP_vec": 1,
+  "files": 7,
+  "field_meta": "{b'lance-encoding:compression': b'none'}",
+  "rows": 5001,
+  "DEL_readable_latest": false
+ },
+ {
+  "stage": "after_optimize_cleanup0_threshold0",
+  "DEL": 0,
+  "KEEP": 1,
+  "plain_ordinary": 1,
+  "DEL_vec": 0,
+  "KEEP_vec": 1,
+  "files": 4,
+  "field_meta": "{b'lance-encoding:compression': b'none'}",
+  "rows": 5001,
+  "DEL_readable_latest": false,
+  "stats": {
+   "total_bytes": 1487854,
+   "num_rows": 5001,
+   "num_deleted_rows": 0,
+   "num_indices": 0,
+   "fragment_stats": {
+    "num_fragments": 1,
+    "num_small_fragments": 1,
+    "lengths": {
+     "min": 5001,
+     "max": 5001,
+     "mean": 5001,
+     "p25": 5001,
+     "p50": 5001,
+     "p75": 5001,
+     "p99": 5001
+    }
+   }
+  }
+ }
+]
