@@ -65,7 +65,7 @@ You need only Docker. No packages are installed on your machine, but the run bui
 ./cleanup.sh     # removes what this test created (see below)
 ```
 
-- `./cleanup.sh` removes the `dcanary-*` containers, volumes and network, the four `dcanary-*` images, and the `qdrant/qdrant:v1.20.3` image (if you had that image before, it is removed too). It also removes the Fieldjay build steps from Docker's build cache. The Rust image layers stay in the cache; `docker builder prune` clears them, along with any other unused build cache.
+- `./cleanup.sh` removes the `dcanary-*` containers, volumes and network, the four `dcanary-*` images, and the `qdrant/qdrant:v1.20.3` image (if you had that image before, it is removed too). It does not touch Docker's build cache, where the pip install and Fieldjay build steps stay (about 1 GB). `docker builder prune` clears that, along with any other unused build cache.
 - Test containers have no internet access (`--network none`, or an internal Docker network) and get no host environment variables.
 - Test databases are written to `data/`. Delete that folder by hand when you're done.
 
