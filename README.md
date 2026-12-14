@@ -1,5 +1,7 @@
 # deletion-canary
 
+[![Re-verify](https://github.com/abhisheksharma001/deletion-canary/actions/workflows/reverify.yml/badge.svg)](https://github.com/abhisheksharma001/deletion-canary/actions/workflows/reverify.yml)
+
 **You called `delete()`. Is the data gone?**
 
 A small, reproducible Docker test of what stays on disk after you delete a record in **Mem0 2.2.1**, **Qdrant 1.20.3**, **LanceDB 0.42.1** and **Fieldjay** (commit `ed75828`).
@@ -49,6 +51,8 @@ Fieldjay is built by the same author as this test, so weigh its row with that in
 
 Re-verified on 2026-12-14 from a fresh clone of this repo, before Fieldjay was added: `run_all.sh` and every command in `extra/` ran without changes; Mem0 and LanceDB matched exactly, Qdrant varied as described below.
 
+The whole test also re-runs on a GitHub-hosted Linux x86-64 machine (`.github/workflows/reverify.yml`), monthly and on demand. It fails if any headline claim above stops holding; `common/check_claims.py` lists the checks. First green run: 2026-12-15, all 16 runs valid and every claim held, with the same numbers on every checked claim as the original ARM (Apple silicon) machine. The extra tests in `extra/` only have to finish there; their numbers are not checked.
+
 Raw output is in `results/`, and `results/summary.json` is the table the scripts print. The repeat-run comparison is in `results/pass1_vs_pass2_comparison.txt`. Pass-1 raw files are not included, so `common/compare_passes.py` needs a second run to compare against.
 
 ## Run it
@@ -79,7 +83,7 @@ You need only Docker. No packages are installed on your machine, but the run bui
 - Fieldjay's `delete` needs a terminal, so the test runs it on a pseudo-terminal and types the event id when the tool asks for it.
 - Fieldjay's `delete` lists what it cannot reach: Claude Code's own session transcripts, the copy already sent to the model provider, and backups. None of that was tested.
 - In the Fieldjay reader test, closing the reader was enough for SQLite's own checkpoint on close to clear the text before the rerun, so the rerun's own effect was not separated. A reader that ends its read but stays connected was not tested.
-- Fieldjay: one macOS host, run in Docker (a Linux container with the folder bind-mounted from macOS), not natively on macOS or Linux. A second run gave the same counts.
+- Fieldjay: run in Docker on one macOS host (a Linux container with the folder bind-mounted from macOS) and on the GitHub-hosted Linux machine, with the same checked counts. Not run natively on macOS.
 
 ## Related reports
 
