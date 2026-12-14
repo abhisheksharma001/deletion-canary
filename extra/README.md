@@ -4,7 +4,7 @@ These scripts come from an independent review that re-ran the experiment on 2026
 
 All commands run from the repo root. First run `./run_all.sh` once, so the Docker images exist (`dcanary-qdrantclient:1`, `dcanary-lancedb:1`, `dcanary-mem0:1`, `qdrant/qdrant:v1.20.3`).
 
-**Untested in this layout.** The scripts were written for the review's folder layout. For this repo only the paths were changed (`/work/rerun/...` is now `/work/...`), and in `qx_run.sh` the names `dcrev-*` became `dcanary-*`, so `./cleanup.sh` also covers them. The checked-in results come from the original layout.
+**Verified in this layout on 2026-12-14** (fresh clone, all commands below ran unchanged and matched `extra/results/`). The scripts were written for the review's folder layout; for this repo only the paths were changed (`/work/rerun/...` is now `/work/...`), and in `qx_run.sh` the names `dcrev-*` became `dcanary-*`, so `./cleanup.sh` also covers them. The checked-in results come from the original layout.
 
 ## Qdrant: merge route and WAL churn
 

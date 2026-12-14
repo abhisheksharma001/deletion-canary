@@ -21,6 +21,8 @@ A run counts only if `NONE` is never found and `KEEP` is found before the delete
 
 † These come from the extra review tests in `extra/`, run separately from `run_all.sh`. See `extra/README.md`.
 
+Re-verified on 2026-12-14 from a fresh clone of this repo: `run_all.sh` and every command in `extra/` ran without changes; Mem0 and LanceDB matched exactly, Qdrant varied as described below.
+
 Raw output is in `results/`, and `results/summary.json` is the table the scripts print. The repeat-run comparison is in `results/pass1_vs_pass2_comparison.txt`. Pass-1 raw files are not included, so `common/compare_passes.py` needs a second run to compare against.
 
 ## Run it
@@ -42,7 +44,7 @@ You need only Docker. No packages are installed on your machine, but the run bui
 - A stand-in model (`common/stub_llm.py`), not a real LLM. A real model may create more copies.
 - Hosted services (Mem0 Platform, Qdrant Cloud and others) were not tested.
 - Free disk blocks, backups, snapshots and logs were not scanned.
-- Qdrant's counts after the purge varied between runs. The WAL copy did not.
+- Qdrant's segment counts vary between runs, mostly after the purge (in one re-run, also the kept record's counts before it). The WAL copy did not vary.
 - Qdrant and LanceDB behave as documented. For Mem0, the vendor has not said whether this is intended.
 
 ## Related reports
