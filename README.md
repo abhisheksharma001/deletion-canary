@@ -21,6 +21,8 @@ m.history(memory_id)         # -> 2 rows, both still holding the deleted text:
 
 Raw output for that run: `results/mem0_small_one_tail0/verify_after_restart.json`.
 
+The full write-up, tool by tool, is in [POST.md](POST.md).
+
 ## Why this exists
 
 This test came out of building Fieldjay, a memory engine for AI agents. Fieldjay's delete is meant to remove the text from disk, not just hide it from search. Before saying that in public, I wanted to know what "delete" does in the tools people already use, and to check it by scanning the files rather than by reading the docs. I couldn't find a test that did that, so I wrote one, then ran it on Fieldjay too.
@@ -52,6 +54,8 @@ Fieldjay is built by the same author as this test, so weigh its row with that in
 Re-verified on 2026-12-14 from a fresh clone of this repo, before Fieldjay was added: `run_all.sh` and every command in `extra/` ran without changes; Mem0 and LanceDB matched exactly, Qdrant varied as described below.
 
 The whole test also re-runs on a GitHub-hosted Linux x86-64 machine (`.github/workflows/reverify.yml`), monthly and on demand. It fails if any headline claim above stops holding; `common/check_claims.py` lists the checks. First green run: 2026-12-15, all 16 runs valid and every claim held, with the same numbers on every checked claim as the original ARM (Apple silicon) machine. The extra tests in `extra/` only have to finish there; their numbers are not checked.
+
+Qdrant 1.20.4 was released on 2026-12-15. The Qdrant tests were re-run on it once that day, with the image tag changed and nothing else: every Qdrant claim above held, and all 5 runs were valid. Segment copy counts differed slightly from 1.20.3, also after the delete. The `extra/` tests were not re-run on 1.20.4. The pinned version here stays 1.20.3. Comparison: `results/qdrant_v1203_vs_v1204.txt`.
 
 Raw output is in `results/`, and `results/summary.json` is the table the scripts print. The repeat-run comparison is in `results/pass1_vs_pass2_comparison.txt`. Pass-1 raw files are not included, so `common/compare_passes.py` needs a second run to compare against.
 

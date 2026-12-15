@@ -1,0 +1,106 @@
+# Qdrant v1.20.3 (published results) vs v1.20.4 (one re-run, 2026-12-15, image tag changed only). Counts: DELt/DELv = deleted text/vector copies found; seg/wal = where.
+=== qdrant_small_one
+   valid: v1.20.3=True v1.20.4=True   invalid_reasons new=[]  notes new=[]
+   stage0_before_delete
+      v1.20.3: DELt=2 DELv=2 | seg t/v=1/1 wal t/v=1/1 | KEEP t/v=2/2 NONE t/v=0/0
+      v1.20.4: DELt=2 DELv=2 | seg t/v=1/1 wal t/v=1/1 | KEEP t/v=2/2 NONE t/v=0/0
+   stage1_after_delete
+      v1.20.3: DELt=3 DELv=3 | seg t/v=2/2 wal t/v=1/1 | KEEP t/v=3/3 NONE t/v=0/0
+      v1.20.4: DELt=4 DELv=4 | seg t/v=3/3 wal t/v=1/1 | KEEP t/v=3/3 NONE t/v=0/0
+   stage2_after_purge
+      v1.20.3: DELt=4 DELv=4 | seg t/v=3/3 wal t/v=1/1 | KEEP t/v=3/3 NONE t/v=0/0
+      v1.20.4: DELt=5 DELv=5 | seg t/v=4/4 wal t/v=1/1 | KEEP t/v=3/3 NONE t/v=0/0
+   API checks (after_restart / after_purge):
+      before_delete: v1.20.3={'DEL_in_scroll': True, 'retrieve_DEL_id': 1, 'search_by_DEL_vector_returns_DEL': True, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+                     v1.20.4={'DEL_in_scroll': True, 'retrieve_DEL_id': 1, 'search_by_DEL_vector_returns_DEL': True, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+      after_restart: v1.20.3={'DEL_in_scroll': False, 'retrieve_DEL_id': 0, 'search_by_DEL_vector_returns_DEL': False, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+                     v1.20.4={'DEL_in_scroll': False, 'retrieve_DEL_id': 0, 'search_by_DEL_vector_returns_DEL': False, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+      after_purge: v1.20.3={'DEL_in_scroll': False, 'retrieve_DEL_id': 0, 'search_by_DEL_vector_returns_DEL': False, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+                   v1.20.4={'DEL_in_scroll': False, 'retrieve_DEL_id': 0, 'search_by_DEL_vector_returns_DEL': False, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+   purge accepted: v1.20.3=[0.0, 100] v1.20.4=[0.0, 100]; segments_after: 8 -> 8; points_after: 24 -> 24
+   vacuum floor msg v1.20.3: ['JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]"},"time":0.0}\'']
+   vacuum floor msg v1.20.4: ['JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]"},"time":0.0}\'']
+=== qdrant_large_one
+   valid: v1.20.3=True v1.20.4=True   invalid_reasons new=[]  notes new=[]
+   stage0_before_delete
+      v1.20.3: DELt=2 DELv=2 | seg t/v=1/1 wal t/v=1/1 | KEEP t/v=2/2 NONE t/v=0/0
+      v1.20.4: DELt=2 DELv=2 | seg t/v=1/1 wal t/v=1/1 | KEEP t/v=2/2 NONE t/v=0/0
+   stage1_after_delete
+      v1.20.3: DELt=3 DELv=2 | seg t/v=2/1 wal t/v=1/1 | KEEP t/v=3/2 NONE t/v=0/0
+      v1.20.4: DELt=3 DELv=2 | seg t/v=2/1 wal t/v=1/1 | KEEP t/v=3/2 NONE t/v=0/0
+   stage2_after_purge
+      v1.20.3: DELt=2 DELv=1 | seg t/v=1/0 wal t/v=1/1 | KEEP t/v=3/2 NONE t/v=0/0
+      v1.20.4: DELt=1 DELv=1 | seg t/v=0/0 wal t/v=1/1 | KEEP t/v=2/2 NONE t/v=0/0
+   API checks (after_restart / after_purge):
+      before_delete: v1.20.3={'DEL_in_scroll': True, 'retrieve_DEL_id': 1, 'search_by_DEL_vector_returns_DEL': True, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+                     v1.20.4={'DEL_in_scroll': True, 'retrieve_DEL_id': 1, 'search_by_DEL_vector_returns_DEL': True, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+      after_restart: v1.20.3={'DEL_in_scroll': False, 'retrieve_DEL_id': 0, 'search_by_DEL_vector_returns_DEL': False, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+                     v1.20.4={'DEL_in_scroll': False, 'retrieve_DEL_id': 0, 'search_by_DEL_vector_returns_DEL': False, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+      after_purge: v1.20.3={'DEL_in_scroll': False, 'retrieve_DEL_id': 0, 'search_by_DEL_vector_returns_DEL': False, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+                   v1.20.4={'DEL_in_scroll': False, 'retrieve_DEL_id': 0, 'search_by_DEL_vector_returns_DEL': False, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+   purge accepted: v1.20.3=[0.0, 100] v1.20.4=[0.0, 100]; segments_after: 8 -> 8; points_after: 5004 -> 5004
+   vacuum floor msg v1.20.3: ['JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]"},"time":0.0}\'']
+   vacuum floor msg v1.20.4: ['JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]"},"time":0.0}\'']
+=== qdrant_small_filter
+   valid: v1.20.3=True v1.20.4=True   invalid_reasons new=[]  notes new=[]
+   stage0_before_delete
+      v1.20.3: DELt=2 DELv=2 | seg t/v=1/1 wal t/v=1/1 | KEEP t/v=2/2 NONE t/v=0/0
+      v1.20.4: DELt=2 DELv=2 | seg t/v=1/1 wal t/v=1/1 | KEEP t/v=2/2 NONE t/v=0/0
+   stage1_after_delete
+      v1.20.3: DELt=3 DELv=3 | seg t/v=2/2 wal t/v=1/1 | KEEP t/v=3/3 NONE t/v=0/0
+      v1.20.4: DELt=3 DELv=2 | seg t/v=2/1 wal t/v=1/1 | KEEP t/v=3/2 NONE t/v=0/0
+   stage2_after_purge
+      v1.20.3: DELt=4 DELv=4 | seg t/v=3/3 wal t/v=1/1 | KEEP t/v=3/3 NONE t/v=0/0
+      v1.20.4: DELt=4 DELv=3 | seg t/v=3/2 wal t/v=1/1 | KEEP t/v=3/2 NONE t/v=0/0
+   API checks (after_restart / after_purge):
+      before_delete: v1.20.3={'DEL_in_scroll': True, 'retrieve_DEL_id': 1, 'search_by_DEL_vector_returns_DEL': True, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+                     v1.20.4={'DEL_in_scroll': True, 'retrieve_DEL_id': 1, 'search_by_DEL_vector_returns_DEL': True, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+      after_restart: v1.20.3={'DEL_in_scroll': False, 'retrieve_DEL_id': 0, 'search_by_DEL_vector_returns_DEL': False, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+                     v1.20.4={'DEL_in_scroll': False, 'retrieve_DEL_id': 0, 'search_by_DEL_vector_returns_DEL': False, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+      after_purge: v1.20.3={'DEL_in_scroll': False, 'retrieve_DEL_id': 0, 'search_by_DEL_vector_returns_DEL': False, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+                   v1.20.4={'DEL_in_scroll': False, 'retrieve_DEL_id': 0, 'search_by_DEL_vector_returns_DEL': False, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+   purge accepted: v1.20.3=[0.0, 100] v1.20.4=[0.0, 100]; segments_after: 8 -> 8; points_after: 21 -> 21
+   vacuum floor msg v1.20.3: ['JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]"},"time":0.0}\'']
+   vacuum floor msg v1.20.4: ['JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]"},"time":0.0}\'']
+=== qdrant_large_filter
+   valid: v1.20.3=True v1.20.4=True   invalid_reasons new=[]  notes new=[]
+   stage0_before_delete
+      v1.20.3: DELt=2 DELv=2 | seg t/v=1/1 wal t/v=1/1 | KEEP t/v=2/2 NONE t/v=0/0
+      v1.20.4: DELt=2 DELv=2 | seg t/v=1/1 wal t/v=1/1 | KEEP t/v=2/2 NONE t/v=0/0
+   stage1_after_delete
+      v1.20.3: DELt=3 DELv=2 | seg t/v=2/1 wal t/v=1/1 | KEEP t/v=3/2 NONE t/v=0/0
+      v1.20.4: DELt=3 DELv=2 | seg t/v=2/1 wal t/v=1/1 | KEEP t/v=3/2 NONE t/v=0/0
+   stage2_after_purge
+      v1.20.3: DELt=1 DELv=1 | seg t/v=0/0 wal t/v=1/1 | KEEP t/v=2/2 NONE t/v=0/0
+      v1.20.4: DELt=2 DELv=1 | seg t/v=1/0 wal t/v=1/1 | KEEP t/v=3/2 NONE t/v=0/0
+   API checks (after_restart / after_purge):
+      before_delete: v1.20.3={'DEL_in_scroll': True, 'retrieve_DEL_id': 1, 'search_by_DEL_vector_returns_DEL': True, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+                     v1.20.4={'DEL_in_scroll': True, 'retrieve_DEL_id': 1, 'search_by_DEL_vector_returns_DEL': True, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+      after_restart: v1.20.3={'DEL_in_scroll': False, 'retrieve_DEL_id': 0, 'search_by_DEL_vector_returns_DEL': False, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+                     v1.20.4={'DEL_in_scroll': False, 'retrieve_DEL_id': 0, 'search_by_DEL_vector_returns_DEL': False, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+      after_purge: v1.20.3={'DEL_in_scroll': False, 'retrieve_DEL_id': 0, 'search_by_DEL_vector_returns_DEL': False, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+                   v1.20.4={'DEL_in_scroll': False, 'retrieve_DEL_id': 0, 'search_by_DEL_vector_returns_DEL': False, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+   purge accepted: v1.20.3=[0.0, 100] v1.20.4=[0.0, 100]; segments_after: 8 -> 8; points_after: 5001 -> 5001
+   vacuum floor msg v1.20.3: ['JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]"},"time":0.0}\'']
+   vacuum floor msg v1.20.4: ['JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]"},"time":0.0}\'']
+=== qdrant_xlarge_bulk
+   valid: v1.20.3=True v1.20.4=True   invalid_reasons new=[]  notes new=[]
+   stage0_before_delete
+      v1.20.3: DELt=2 DELv=2 | seg t/v=1/1 wal t/v=1/1 | KEEP t/v=2/2 NONE t/v=0/0
+      v1.20.4: DELt=2 DELv=2 | seg t/v=1/1 wal t/v=1/1 | KEEP t/v=2/2 NONE t/v=0/0
+   stage1_after_delete
+      v1.20.3: DELt=3 DELv=2 | seg t/v=2/1 wal t/v=1/1 | KEEP t/v=4/3 NONE t/v=0/0
+      v1.20.4: DELt=3 DELv=2 | seg t/v=2/1 wal t/v=1/1 | KEEP t/v=4/3 NONE t/v=0/0
+   stage2_after_purge
+      v1.20.3: DELt=1 DELv=1 | seg t/v=0/0 wal t/v=1/1 | KEEP t/v=2/2 NONE t/v=0/0
+      v1.20.4: DELt=1 DELv=1 | seg t/v=0/0 wal t/v=1/1 | KEEP t/v=2/2 NONE t/v=0/0
+   API checks (after_restart / after_purge):
+      before_delete: v1.20.3={'DEL_in_scroll': True, 'retrieve_DEL_id': 1, 'search_by_DEL_vector_returns_DEL': True, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+                     v1.20.4={'DEL_in_scroll': True, 'retrieve_DEL_id': 1, 'search_by_DEL_vector_returns_DEL': True, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+      after_restart: v1.20.3={'DEL_in_scroll': False, 'retrieve_DEL_id': 0, 'search_by_DEL_vector_returns_DEL': False, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+                     v1.20.4={'DEL_in_scroll': False, 'retrieve_DEL_id': 0, 'search_by_DEL_vector_returns_DEL': False, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+      after_purge: v1.20.3={'DEL_in_scroll': False, 'retrieve_DEL_id': 0, 'search_by_DEL_vector_returns_DEL': False, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+                   v1.20.4={'DEL_in_scroll': False, 'retrieve_DEL_id': 0, 'search_by_DEL_vector_returns_DEL': False, 'KEEP_in_scroll': True, 'NONE_in_scroll': False}
+   purge accepted: v1.20.3=[0.0, 100] v1.20.4=[0.0, 100]; segments_after: 7 -> 7; points_after: 15004 -> 15004
+   vacuum floor msg v1.20.3: ['JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]"},"time":0.0}\'']
+   vacuum floor msg v1.20.4: ['JSON body: [optimizers_config.vacuum_min_vector_number: value 1 invalid, must be 100 or larger]"},"time":0.0}\'']
