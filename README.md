@@ -53,7 +53,7 @@ Fieldjay is built by the same author as this test, so weigh its row with that in
 
 Re-verified on 2026-12-14 from a fresh clone of this repo, before Fieldjay was added: `run_all.sh` and every command in `extra/` ran without changes; Mem0 and LanceDB matched exactly, Qdrant varied as described below.
 
-The whole test also re-runs on a GitHub-hosted Linux x86-64 machine (`.github/workflows/reverify.yml`), monthly and on demand. It fails if any headline claim above stops holding; `common/check_claims.py` lists the checks. First green run: 2026-12-15, all 16 runs valid and every claim held, with the same numbers on every checked claim as the original ARM (Apple silicon) machine. The extra tests in `extra/` only have to finish there; their numbers are not checked.
+The whole test also re-runs on a GitHub-hosted Linux x86-64 machine (`.github/workflows/reverify.yml`), monthly and on demand. It fails if any headline claim above stops holding; `common/check_claims.py` lists the checks. First green run: 2026-12-14 (UTC), all 16 runs valid and every claim held, with the same numbers on every checked claim as the original ARM (Apple silicon) machine. The extra tests in `extra/` only have to finish there; their numbers are not checked.
 
 Qdrant 1.20.4 was released on 2026-12-15. The Qdrant tests were re-run on it once that day, with the image tag changed and nothing else: every Qdrant claim above held, and all 5 runs were valid. Segment copy counts differed slightly from 1.20.3, also after the delete. The `extra/` tests were not re-run on 1.20.4. The pinned version here stays 1.20.3. Comparison: `results/qdrant_v1203_vs_v1204.txt`.
 
@@ -91,7 +91,7 @@ You need only Docker. No packages are installed on your machine, but the run bui
 
 ## Related reports
 
-- Mem0 issues #8076 and #7452 report the history and message retention and have independent reproductions. #6512 is a feature request for a `disable_history` option.
+- Mem0 issues [mem0ai/mem0#8076](https://github.com/mem0ai/mem0/issues/8076) and [mem0ai/mem0#7452](https://github.com/mem0ai/mem0/issues/7452) report the history and message retention and have independent reproductions. [mem0ai/mem0#6512](https://github.com/mem0ai/mem0/issues/6512) is a feature request for a `disable_history` option.
 
 ## Found something different? Want another tool tested?
 
@@ -102,6 +102,8 @@ Next tools are picked by 👍 on the open [`add-tool` issues](https://github.com
 ## Who made this
 
 Abhishek Sharma ([GitHub](https://github.com/abhisheksharma001)). I'm building [Fieldjay](https://github.com/abhisheksharma001/memory-kingdom). For questions, corrections or a chat about deleting data from AI agent memory, open an issue here.
+
+The scripts and text were written with help from AI coding agents (Claude). Every result comes from the scripts and raw output in this repo.
 
 ## License
 

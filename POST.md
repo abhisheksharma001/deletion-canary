@@ -12,7 +12,7 @@ I wanted to know what was actually left on disk afterwards, so I tested three po
 - **Data:** made up. I planted a marker record, deleted it with each tool's normal delete call, restarted, and then scanned every file in the tool's data folder for the marker's text and vector bytes.
 - **Controls:** a record I kept (it must be found) and one I never wrote (it must never be found). The never-written marker was never found in any run. The kept record was found in every run, except that after LanceDB compacts a large table its text is stored in an encoded form the scan can't read, even for the kept record; there I relied on the vector scan and LanceDB's own row counts.
 - **Repeats:** I ran everything twice. An independent review (an AI agent) re-ran the same script once more: Mem0 and LanceDB matched exactly; Qdrant's counts after the purge varied between runs.
-- **Re-runs anywhere:** the whole test also runs on a GitHub-hosted Linux machine, monthly and on demand, and fails if any headline claim stops holding. First green run: 2026-12-15, same numbers on every checked claim as my Apple silicon machine.
+- **Re-runs anywhere:** the whole test also runs on a GitHub-hosted Linux machine, monthly and on demand, and fails if any headline claim stops holding. First green run: 2026-12-14 (UTC), same numbers on every checked claim as my Apple silicon machine.
 
 What's new here isn't the Mem0 finding alone; Mem0 users have already reported it. It's **the same test run on several tools side by side, plus what removed the leftovers in each one, and where nothing short of a full wipe did.**
 
@@ -33,13 +33,13 @@ What I measured in 2.2.1:
 - **`delete_all(user_id)` left the same three rows.**
 - **Of the calls I tried (`delete`, `delete_all`, `reset()`), only `reset()` removed them**, and it wipes every user. I did not test `batch_delete` or the async API.
 
-The history write is explicit code (`_delete_memory` stores the old text with `is_deleted=1`), so this isn't a storage accident. The messages left behind by `delete_all` look more like a gap; issue #7452 calls it one. Mem0 hasn't said which it is.
+The history write is explicit code (`_delete_memory` stores the old text with `is_deleted=1`), so this isn't a storage accident. The messages left behind by `delete_all` look more like a gap; issue [mem0ai/mem0#7452](https://github.com/mem0ai/mem0/issues/7452) calls it one. Mem0 hasn't said which it is.
 
-I'm not the first to see this. These GitHub issues are open as of 2026-12-15: #8076 and #7452 (bug reports) and #6512 (a feature request for `disable_history`). Others have reproduced it on 2.2.1 in #8076 and #7452. Related pull requests: #6525 was closed without a comment on 2026-08-11; #7455 was closed automatically by the repo's PR gate; #8203 is open. As of 2026-12-15 no Mem0 maintainer has commented on these issues, so I don't know whether they see this as a bug or a design choice.
+I'm not the first to see this. These GitHub issues are open as of 2026-12-15: [mem0ai/mem0#8076](https://github.com/mem0ai/mem0/issues/8076) and [mem0ai/mem0#7452](https://github.com/mem0ai/mem0/issues/7452) (bug reports) and [mem0ai/mem0#6512](https://github.com/mem0ai/mem0/issues/6512) (a feature request for `disable_history`). Others have reproduced it on 2.2.1 in #8076 and #7452. Related pull requests: [mem0ai/mem0#6525](https://github.com/mem0ai/mem0/pull/6525) was closed without a comment on 2026-08-11; [mem0ai/mem0#7455](https://github.com/mem0ai/mem0/pull/7455) was closed automatically by the repo's PR gate; [mem0ai/mem0#8203](https://github.com/mem0ai/mem0/pull/8203) is open. As of 2026-12-15 no Mem0 maintainer has commented on these issues, so I don't know whether they see this as a bug or a design choice.
 
 **If you self-host Mem0:**
 - Don't treat `delete` or `delete_all` as erasure of history.
-- Watch #6512. It asks for a `disable_history` option in the Python SDK (the JS SDK already has `disableHistory`).
+- Watch [mem0ai/mem0#6512](https://github.com/mem0ai/mem0/issues/6512). It asks for a `disable_history` option in the Python SDK (the JS SDK already has `disableHistory`).
 - I did not test cleaning `history.db` by hand, so test that yourself before you rely on it.
 
 ## Qdrant: deleted points stay until the optimizer runs, and the WAL keeps a copy
@@ -59,7 +59,9 @@ I'm not the first to see this. These GitHub issues are open as of 2026-12-15: #8
 
 ## Fieldjay: my own tool, same test
 
-I built this test while building Fieldjay, a memory engine for AI coding agents (one Rust binary plus SQLite). Its delete is meant to remove the text from disk, so it seemed only fair to run it through the same test. Weigh this section knowing I wrote both.
+I built this test while building Fieldjay, a memory engine for AI agents (one Rust binary plus SQLite). Its delete is meant to remove the text from disk, so it seemed only fair to run it through the same test. Weigh this section knowing I wrote both.
+
+I built the test scripts and this write-up with help from AI coding agents (Claude). Every number here comes from the scripts and raw results in this repo, which anyone can re-run.
 
 - **Normal run:** after `delete`, the prompt text was gone from its database file, and the same held with 5,000 filler prompts. The command compacts the file (`VACUUM`) and empties SQLite's write-ahead log itself, so there is no separate purge step.
 - **Where it failed:** with another connection holding a read open during the delete, the text stayed in the file (2 copies). The tool said so, exited with an error and asked to run the command again. After the reader closed, the text was gone.
